@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { CareersPage } from './components/CareersPage';
 import { ComparisonSection } from './components/ComparisonSection';
 import { ContactSection } from './components/ContactSection';
@@ -170,6 +171,8 @@ export default function App() {
         docId={activeLegalDoc}
         onClose={() => setActiveLegalDoc(null)}
       />
+
+      <SpeedInsights />
     </div>
   );
 }
