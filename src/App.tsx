@@ -1,0 +1,175 @@
+import React, { useEffect, useState } from 'react';
+import { CareersPage } from './components/CareersPage';
+import { ComparisonSection } from './components/ComparisonSection';
+import { ContactSection } from './components/ContactSection';
+import { DownloadApkModal } from './components/DownloadApkModal';
+import { FaqAccordion } from './components/FaqAccordion';
+import { FeaturesBento } from './components/FeaturesBento';
+import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { HowItWorks } from './components/HowItWorks';
+import { LegalModal } from './components/LegalModal';
+import { Navbar } from './components/Navbar';
+import { PricingSection } from './components/PricingSection';
+import { PrivacyProof } from './components/PrivacyProof';
+import { SupportSection } from './components/SupportSection';
+import type { LegalDocument } from './types/site';
+
+const THEME_STORAGE_KEY = 'copycat-theme';
+
+function getInitialTheme(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  } catch {
+    return false;
+  }
+}
+
+function getRouteFromHash(): 'home' | 'careers' {
+  if (typeof window === 'undefined') return 'home';
+  return window.location.hash === '#careers' ? 'careers' : 'home';
+}
+
+export default function App() {
+  const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
+  const [activeRoute, setActiveRoute] = useState<'home' | 'careers'>(getRouteFromHash);
+  const [demoTriggerCount, setDemoTriggerCount] = useState(0);
+  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocument['id'] | null>(null);
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [isDark]);
+
+  // Sync browser Back/Forward & hashchange with activeRoute
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextRoute = getRouteFromHash();
+      setActiveRoute(nextRoute);
+      if (nextRoute === 'careers') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleNavigate = (route: 'home' | 'careers', href?: string) => {
+    if (route === 'careers') {
+      if (window.location.hash !== '#careers') {
+        window.location.hash = '#careers';
+      }
+      setActiveRoute('careers');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const sectionId = href?.startsWith('#') ? href.slice(1) : 'top';
+    const wasOnCareers = activeRoute === 'careers';
+
+    if (window.location.hash === '#careers') {
+      window.history.pushState(null, '', href ?? '#top');
+    }
+    setActiveRoute('home');
+
+    if (wasOnCareers) {
+      requestAnimationFrame(() => {
+        if (sectionId === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          scrollToSection(sectionId);
+        }
+      });
+    } else if (sectionId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      scrollToSection(sectionId);
+    }
+  };
+
+  const handleTryDemo = () => {
+    setDemoTriggerCount((c) => c + 1);
+    const demoEl = document.getElementById('live-demo');
+    if (demoEl) {
+      demoEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const handleSelectPlan = (planName: string) => {
+    if (planName.toLowerCase().includes('free')) {
+      setDownloadModalOpen(true);
+      return;
+    }
+    scrollToSection('contact');
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FFFFFF] text-[#111111] dark:bg-[#0A0A0A] dark:text-[#FAFAFA]">
+      <Navbar
+        isDark={isDark}
+        activeRoute={activeRoute}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onNavigate={handleNavigate}
+        onPrimaryAction={() => setDownloadModalOpen(true)}
+      />
+
+      <main>
+        {activeRoute === 'careers' ? (
+          <CareersPage onBackHome={() => handleNavigate('home', '#top')} />
+        ) : (
+          <>
+            <Hero
+              onDownloadClick={() => setDownloadModalOpen(true)}
+              onTryDemoClick={handleTryDemo}
+              demoTriggerCount={demoTriggerCount}
+            />
+            <FeaturesBento />
+            <HowItWorks />
+            <ComparisonSection />
+            <PrivacyProof />
+            <PricingSection onSelectPlan={handleSelectPlan} />
+            <SupportSection />
+            <FaqAccordion />
+            <ContactSection />
+          </>
+        )}
+      </main>
+
+      <Footer
+        onOpenLegalModal={(docId) => setActiveLegalDoc(docId)}
+        onNavigate={handleNavigate}
+      />
+
+      <DownloadApkModal
+        isOpen={downloadModalOpen}
+        onClose={() => setDownloadModalOpen(false)}
+      />
+
+      <LegalModal
+        docId={activeLegalDoc}
+        onClose={() => setActiveLegalDoc(null)}
+      />
+    </div>
+  );
+}
