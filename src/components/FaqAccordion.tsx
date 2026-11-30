@@ -58,7 +58,7 @@ export function FaqAccordion() {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 pb-5 text-sm leading-relaxed text-[#52525B] sm:px-6 dark:text-[#A1A1AA]"
+                    className="px-5 pb-5 text-[15px] leading-[1.7] text-[#52525B] sm:px-6 dark:text-[#A1A1AA]"
                   >
                     {item.answer.split(/(info\.copycat\.app@gmail\.com)/g).map((part, idx) =>
                       part === 'info.copycat.app@gmail.com' ? (

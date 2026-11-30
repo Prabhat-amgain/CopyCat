@@ -30,7 +30,7 @@ export function HowItWorks() {
               <h3 className="mt-4 font-display text-xl font-bold text-[#111111] dark:text-[#FAFAFA]">
                 {step.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+              <p className="mt-2.5 text-[15px] leading-[1.65] text-[#52525B] dark:text-[#A1A1AA]">
                 {step.description}
               </p>
             </div>

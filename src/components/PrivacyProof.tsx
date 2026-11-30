@@ -43,10 +43,10 @@ export function PrivacyProof() {
             <div className="mt-8 space-y-5 border-t border-[#EAEAEA] pt-6 dark:border-[#262626]">
               {siteConfig.privacy.guarantees.map((item) => (
                 <div key={item.title}>
-                  <h3 className="text-sm font-bold text-[#111111] dark:text-[#FAFAFA]">
+                  <h3 className="text-base font-bold text-[#111111] dark:text-[#FAFAFA]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+                  <p className="mt-1 text-[15px] leading-[1.65] text-[#52525B] dark:text-[#A1A1AA]">
                     {item.detail}
                   </p>
                 </div>

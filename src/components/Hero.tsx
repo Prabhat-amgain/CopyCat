@@ -38,7 +38,7 @@ export function Hero({
               {siteConfig.hero.headline}
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B] sm:text-lg dark:text-[#A1A1AA]">
+            <p className="mt-5 max-w-xl text-base leading-[1.65] text-[#52525B] sm:text-lg dark:text-[#A1A1AA]">
               {siteConfig.hero.subheadline}
             </p>
 
