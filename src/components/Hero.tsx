@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownToLine, Play } from 'lucide-react';
+import { Clock, Play } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { trackDownloadCta } from '../lib/analytics';
 import { Button } from './ui/Button';
@@ -50,8 +50,8 @@ export function Hero({
                   onDownloadClick();
                 }}
               >
-                <ArrowDownToLine className="h-4 w-4" />
-                {siteConfig.hero.primaryCtaPrefix} ({version})
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                {siteConfig.hero.primaryCtaPrefix}
               </Button>
               <Button variant="outline" size="lg" onClick={onTryDemoClick}>
                 <Play className="h-4 w-4" />

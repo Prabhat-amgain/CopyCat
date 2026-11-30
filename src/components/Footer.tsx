@@ -5,12 +5,17 @@ import { BrandLogo } from './BrandLogo';
 
 export interface FooterProps {
   onOpenLegalModal: (docId: LegalDocument['id']) => void;
+  onOpenPressKit: () => void;
   onNavigate: (route: 'home' | 'careers', href?: string) => void;
 }
 
-export function Footer({ onOpenLegalModal, onNavigate }: FooterProps) {
+export function Footer({
+  onOpenLegalModal,
+  onOpenPressKit,
+  onNavigate,
+}: FooterProps) {
   return (
-    <footer className="bg-[#F7F7F8] py-14 dark:bg-[#111111]">
+    <footer className="bg-[#FFFFFF] py-14 dark:bg-[#0A0A0A]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -22,7 +27,7 @@ export function Footer({ onOpenLegalModal, onNavigate }: FooterProps) {
               }}
               className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330]"
             >
-              <BrandLogo />
+              <BrandLogo size="lg" />
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
               {siteConfig.footer.description}
@@ -49,7 +54,13 @@ export function Footer({ onOpenLegalModal, onNavigate }: FooterProps) {
                       {link.modalId ? (
                         <button
                           type="button"
-                          onClick={() => onOpenLegalModal(link.modalId!)}
+                          onClick={() => {
+                            if (link.modalId === 'press-kit') {
+                              onOpenPressKit();
+                            } else {
+                              onOpenLegalModal(link.modalId!);
+                            }
+                          }}
                           className="text-left text-[#52525B] transition-colors hover:text-[#111111] hover:underline dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA] cursor-pointer"
                         >
                           {link.label}

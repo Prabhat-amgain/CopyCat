@@ -27,6 +27,26 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'resolve-social-meta-origin',
+        transformIndexHtml(html: string): string {
+          const rawOrigin =
+            process.env.APP_URL ||
+            (process.env.VERCEL_PROJECT_PRODUCTION_URL
+              ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+              : process.env.VERCEL_URL
+                ? `https://${process.env.VERCEL_URL}`
+                : '');
+          const origin = rawOrigin.replace(/\/+$/, '');
+          if (!origin) return html;
+          return html
+            .replaceAll('content="/og-image.png"', `content="${origin}/og-image.png"`)
+            .replace(
+              '<meta property="og:type" content="website" />',
+              `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${origin}/" />\n    <link rel="canonical" href="${origin}/" />`
+            );
+        },
+      },
     ],
     resolve: {
       alias: {

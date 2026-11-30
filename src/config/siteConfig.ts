@@ -1,6 +1,9 @@
 import type { SiteConfig } from '../types/site';
 
-const PRODUCT_VERSION = 'v1.0.4';
+const PRODUCT_VERSION = 'Coming Soon';
+const viteEnv =
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env ??
+  {};
 
 /**
  * Central configuration file for the entire website.
@@ -11,9 +14,9 @@ const PRODUCT_VERSION = 'v1.0.4';
 export const siteConfig: SiteConfig = {
   product: {
     version: PRODUCT_VERSION,
-    apkFileSize: '4.2 MB',
-    apkSha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    apkDownloadUrl: '#download-apk',
+    apkFileSize: '~4 MB target',
+    apkSha256: '',
+    apkDownloadUrl: '',
     minAndroidVersion: 'Android 8.0 – 15+',
   },
   brand: {
@@ -24,20 +27,18 @@ export const siteConfig: SiteConfig = {
   navigation: {
     links: [
       { label: 'Features', href: '#features', route: 'home' },
-      { label: 'How It Works', href: '#how-it-works', route: 'home' },
       { label: 'Privacy', href: '#privacy', route: 'home' },
       { label: 'Pricing', href: '#pricing', route: 'home' },
       { label: 'Support', href: '#support', route: 'home' },
       { label: 'Careers', href: '#careers', route: 'careers', hasLiveDot: true },
-      { label: 'FAQ', href: '#faq', route: 'home' },
     ],
-    primaryCta: 'Download APK',
+    primaryCta: 'Coming Soon',
   },
   hero: {
     headline: 'Copy any text on any Android screen in one tap.',
     subheadline:
       'Tap the floating dot to copy captions, codes, and image text—100% offline in under 150ms.',
-    primaryCtaPrefix: 'Download APK',
+    primaryCtaPrefix: 'APK Coming Soon',
     secondaryCta: 'Try Live Demo',
     stats: [
       { value: '<150ms', label: 'Speed' },
@@ -247,12 +248,12 @@ export const siteConfig: SiteConfig = {
       {
         id: 'free-core',
         name: 'Free Core',
-        badge: 'Available Now',
-        tagline: 'Everyday native screen text copying, ready to install today.',
+        badge: 'Coming Soon',
+        tagline: 'Everyday native screen text copying, launching soon as a direct APK.',
         price: '$0',
-        billingNote: 'Free forever · Direct APK',
+        billingNote: 'Free forever · APK coming soon',
         highlighted: true,
-        ctaLabel: 'Download Free APK',
+        ctaLabel: 'APK Coming Soon',
         features: [
           'Native text extraction (<150ms)',
           'Floating dot & Quick Settings tile',
@@ -287,13 +288,13 @@ export const siteConfig: SiteConfig = {
     subheading:
       'CopyCat Free Core is 100% offline with zero ads or trackers. Contribute to keep it independent.',
     presets: [
-      { amount: 3, label: 'Coffee' },
-      { amount: 5, label: 'Tip' },
-      { amount: 10, label: 'Boost' },
-      { amount: 25, label: 'Patron' },
+      { amount: 3, label: 'Coffee', paymentUrl: viteEnv.VITE_SUPPORT_URL_3?.trim() || undefined },
+      { amount: 5, label: 'Tip', paymentUrl: viteEnv.VITE_SUPPORT_URL_5?.trim() || undefined },
+      { amount: 10, label: 'Boost', paymentUrl: viteEnv.VITE_SUPPORT_URL_10?.trim() || undefined },
+      { amount: 25, label: 'Patron', paymentUrl: viteEnv.VITE_SUPPORT_URL_25?.trim() || undefined },
     ],
-    // Paste your live Stripe Payment Link, Ko-fi, Buy Me a Coffee, or Paddle checkout URL here:
-    defaultPaymentUrl: '',
+    // Set VITE_SUPPORT_PAYMENT_URL in Vercel env vars or paste your live URL directly here:
+    defaultPaymentUrl: viteEnv.VITE_SUPPORT_PAYMENT_URL?.trim() || '',
     fundingTitle: 'What contributions fund',
     fundingPoints: [
       'Android 14–16 device & OEM compatibility testing',
@@ -335,6 +336,9 @@ export const siteConfig: SiteConfig = {
     heading: 'Reach the CopyCat team.',
     googleFormUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSeDedmDk0PqKUUdjOBtpK7CxKLlOMGsfiSpS2LWYBs2MQkq9w/viewform',
+    waitlistEndpoint:
+      viteEnv.VITE_WAITLIST_ENDPOINT?.trim() ||
+      'https://formsubmit.co/ajax/info.copycat.app@gmail.com',
     queryPanel: {
       heading: 'Questions, feedback, or Pro waitlist?',
       description: 'Send a quick note—we reply by email.',
@@ -345,6 +349,80 @@ export const siteConfig: SiteConfig = {
       emailCtaLabel: 'Email Us',
       copyCtaLabel: 'Copy Email',
     },
+  },
+  changelog: {
+    heading: 'Build log & changelog.',
+    subheading:
+      'Transparent engineering milestones leading up to the first public CopyCat APK release.',
+    entries: [
+      {
+        version: 'v1.0.0',
+        date: 'Target Release',
+        status: 'Upcoming',
+        title: 'Free Core APK Launch',
+        summary:
+          'First signed direct APK for Android 8.0–15+ with native text extraction and zero internet permissions.',
+        changes: [
+          'Finalizing Android 13–15+ Restricted Settings sideload onboarding',
+          'Publishing signed APK binary alongside verifiable SHA-256 checksum',
+        ],
+      },
+      {
+        version: 'v0.9.0',
+        date: 'Nov 2026',
+        status: 'Pre-Release',
+        title: 'Android 15 Edge-to-Edge & Contrast Audit',
+        summary:
+          'Adapted the floating overlay and selection bounding boxes for Android 15 gesture insets and dark themes.',
+        changes: [
+          'Aligned WindowManager cutouts across Pixel and Samsung One UI builds',
+          'Verified zero idle wake locks and <150ms AccessibilityNodeInfo traversal',
+        ],
+      },
+      {
+        version: 'v0.7.0',
+        date: 'Oct 2026',
+        status: 'Pre-Release',
+        title: 'Sequential Multi-Block & Word Trimmer',
+        summary:
+          'Added ordered 1, 2, 3 tap accumulation and inline word-boundary trimming before clipboard write.',
+        changes: [
+          'Added sequential selection badges to merge split screen captions cleanly',
+          'Built inline token trimmer to isolate OTPs, URLs, and receipt IDs',
+        ],
+      },
+      {
+        version: 'v0.5.0',
+        date: 'Sep 2026',
+        status: 'Pre-Release',
+        title: 'Zero-Internet Extraction Foundation',
+        summary:
+          'Established offline-only Accessibility parsing and strict manifest isolation with zero trackers.',
+        changes: [
+          'Omitted android.permission.INTERNET and ACCESS_NETWORK_STATE in manifest',
+          'Implemented RAM-only text buffer cleared immediately after copy',
+        ],
+      },
+    ],
+  },
+  pressKit: {
+    title: 'Press Kit',
+    subtitle: 'High-resolution icons, brand palette, launch screenshots & product overview',
+    boilerplate:
+      'CopyCat is an offline-first Android utility that lets users copy locked captions, OTP codes, and text embedded inside photos or PDFs in a single tap. By reading the AccessibilityNodeInfo tree locally and omitting android.permission.INTERNET from its manifest, CopyCat extracts screen text in under 150ms without ads, trackers, or cloud uploads.',
+    fastFacts: [
+      { label: 'Category', value: 'Android Utility (Offline)' },
+      { label: 'Release Status', value: 'APK Coming Soon (Android 8.0–15+)' },
+      { label: 'Pricing', value: 'Free Core ($0) · Upcoming Pro OCR Unlock' },
+      { label: 'Network Access', value: '0 Internet Permissions' },
+    ],
+    palette: [
+      { name: 'Ink Black', hex: '#111111', role: 'Primary brand & light ink' },
+      { name: 'Pure White', hex: '#FFFFFF', role: 'Editorial canvas & dark mark' },
+      { name: 'Signal Red', hex: '#E83330', role: 'Brand dot & primary CTA' },
+      { name: 'Overlay Blue', hex: '#2196F3', role: 'Android selection highlight' },
+    ],
+    pressEmail: 'info.copycat.app@gmail.com',
   },
   careers: {
     headline: 'Join CopyCat.',
@@ -474,6 +552,8 @@ export const siteConfig: SiteConfig = {
         title: 'Company',
         links: [
           { label: 'Privacy', href: '#privacy', route: 'home' },
+          { label: 'Changelog', href: '#changelog', route: 'home' },
+          { label: 'Press Kit', href: '#press-kit', modalId: 'press-kit' },
           { label: 'Careers', href: '#careers', route: 'careers' },
           { label: 'FAQ', href: '#faq', route: 'home' },
           { label: 'Contact', href: '#contact', route: 'home' },
@@ -484,7 +564,7 @@ export const siteConfig: SiteConfig = {
         links: [
           { label: 'Privacy Policy', href: '#privacy-policy', modalId: 'privacy' },
           { label: 'Terms of Service', href: '#terms', modalId: 'terms' },
-          { label: 'Changelog', href: '#changelog', modalId: 'changelog' },
+          { label: 'Roadmap', href: '#roadmap', modalId: 'changelog' },
         ],
       },
     ],
@@ -534,21 +614,17 @@ export const siteConfig: SiteConfig = {
     },
     changelog: {
       id: 'changelog',
-      title: 'Release Changelog',
-      updatedAt: `Latest: ${PRODUCT_VERSION} · November 2026`,
-      summary: 'Recent updates and hashes for CopyCat APK builds.',
+      title: 'Release Roadmap',
+      updatedAt: 'Pre-Release · Coming Soon',
+      summary: 'Upcoming milestones toward the first signed CopyCat Android APK.',
       sections: [
         {
-          heading: `${PRODUCT_VERSION} — Android 15 Edge-to-Edge Polish`,
-          body: 'Added Android 15 edge-to-edge inset support, improved dark-mode block contrast, and trimmed APK size to 4.2 MB.',
+          heading: 'v1.0 Free Core — Coming Soon',
+          body: 'Signed direct APK featuring <150ms AccessibilityNodeInfo text extraction, floating dot, Quick Tile, Android 15 edge-to-edge polish, and zero INTERNET permission.',
         },
         {
-          heading: 'v1.0.2 — Substring Trim Bar',
-          body: 'Added inline word-level substring trimming to isolate codes and IDs before copying.',
-        },
-        {
-          heading: 'v1.0.0 — Initial Release',
-          body: 'Launched Native UI extraction (<150ms), floating dot, Quick Tile, and zero-internet manifest verification.',
+          heading: 'v1.1 Pro Unlock — Planned',
+          body: 'Optional one-time offline upgrade adding on-device ML Kit OCR for photos and scanned PDFs, word-level substring trimming, and smart OTP/URL extractors.',
         },
       ],
     },

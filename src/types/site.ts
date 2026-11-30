@@ -82,6 +82,30 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  status: 'Upcoming' | 'Pre-Release';
+  title: string;
+  summary: string;
+  changes: string[];
+}
+
+export interface PressColorSwatch {
+  name: string;
+  hex: string;
+  role: string;
+}
+
+export interface PressKitConfig {
+  title: string;
+  subtitle: string;
+  boilerplate: string;
+  fastFacts: { label: string; value: string }[];
+  palette: PressColorSwatch[];
+  pressEmail: string;
+}
+
 export interface LegalDocument {
   id: 'privacy' | 'terms' | 'changelog';
   title: string;
@@ -199,6 +223,7 @@ export interface SiteConfig {
   contact: {
     heading: string;
     googleFormUrl: string;
+    waitlistEndpoint: string;
     queryPanel: {
       heading: string;
       description: string;
@@ -210,6 +235,12 @@ export interface SiteConfig {
       copyCtaLabel: string;
     };
   };
+  changelog: {
+    heading: string;
+    subheading: string;
+    entries: ChangelogEntry[];
+  };
+  pressKit: PressKitConfig;
   careers: CareersConfig;
   footer: {
     description: string;
@@ -219,7 +250,7 @@ export interface SiteConfig {
       links: {
         label: string;
         href: string;
-        modalId?: LegalDocument['id'];
+        modalId?: LegalDocument['id'] | 'press-kit';
         route?: 'home' | 'careers';
       }[];
     }[];

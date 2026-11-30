@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111111" />
-  <rect x="13" y="19" width="24" height="28" rx="4" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" />
-  <rect x="22" y="13" width="26" height="32" rx="4" fill="#111111" stroke="#FFFFFF" stroke-width="3.2" />
-  <circle cx="48" cy="29" r="6" fill="#E83330" />
+  <defs>
+    <clipPath id="copycat-icon-clip">
+      <rect x="2" y="2" width="60" height="60" rx="15" />
+    </clipPath>
+  </defs>
+  <g clipPath="url(#copycat-icon-clip)">
+    <rect x="2" y="2" width="60" height="60" fill="#111111" />
+    <path d="M2 52 L20 14 L27 28 L33.5 18 L34.5 31 L29 62 L2 62 Z" fill="#52525B" />
+    <path d="M5 62 L26.5 13 L31.5 24.5 L40.5 27.5 L43.5 34.5 L41.5 36.5 L44.5 39 L36.5 44.5 L32 44.5 L37.5 62 Z" fill="#FFFFFF" />
+    <path d="M20 40 L32 44.5 L37.5 62 L29 62 Z" fill="#E4E4E7" />
+    <path d="M29.5 28.8 L38.2 32.5 L36.2 34.8 C33.2 34.8 30.6 32.8 29.5 28.8 Z" fill="#111111" />
+    <circle cx="52" cy="33.5" r="4.2" fill="#E83330" />
+  </g>
 </svg>

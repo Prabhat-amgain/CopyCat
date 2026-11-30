@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { CareersPage } from './components/CareersPage';
+import { Changelog } from './components/Changelog';
 import { ComparisonSection } from './components/ComparisonSection';
 import { ContactSection } from './components/ContactSection';
 import { DownloadApkModal } from './components/DownloadApkModal';
@@ -10,6 +12,7 @@ import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { LegalModal } from './components/LegalModal';
 import { Navbar } from './components/Navbar';
+import { PressKitModal } from './components/PressKitModal';
 import { PricingSection } from './components/PricingSection';
 import { PrivacyProof } from './components/PrivacyProof';
 import { SupportSection } from './components/SupportSection';
@@ -40,6 +43,7 @@ export default function App() {
   const [demoTriggerCount, setDemoTriggerCount] = useState(0);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocument['id'] | null>(null);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [pressKitOpen, setPressKitOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -54,6 +58,26 @@ export default function App() {
       // Ignore storage errors in restricted environments
     }
   }, [isDark]);
+
+  // Sync canonical link and og:url with active deployment origin
+  useEffect(() => {
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+  }, []);
 
   // Sync browser Back/Forward & hashchange with activeRoute
   useEffect(() => {
@@ -152,12 +176,14 @@ export default function App() {
             <SupportSection />
             <FaqAccordion />
             <ContactSection />
+            <Changelog />
           </>
         )}
       </main>
 
       <Footer
         onOpenLegalModal={(docId) => setActiveLegalDoc(docId)}
+        onOpenPressKit={() => setPressKitOpen(true)}
         onNavigate={handleNavigate}
       />
 
@@ -170,6 +196,13 @@ export default function App() {
         docId={activeLegalDoc}
         onClose={() => setActiveLegalDoc(null)}
       />
+
+      <PressKitModal
+        isOpen={pressKitOpen}
+        onClose={() => setPressKitOpen(false)}
+      />
+
+      {import.meta.env.PROD && <Analytics />}
     </div>
   );
 }

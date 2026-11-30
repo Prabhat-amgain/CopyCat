@@ -43,7 +43,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#EAEAEA] bg-[#FFFFFF]/95 backdrop-blur-md dark:border-[#262626] dark:bg-[#0A0A0A]/95">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Black/White/Red Brand Logo */}
         <a
           href="#top"

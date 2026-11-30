@@ -24,3 +24,11 @@ test('siteConfig contains exact live contact and careers emails', () => {
   assert.equal(siteConfig.brand.contactEmail, 'info.copycat.app@gmail.com');
   assert.equal(siteConfig.careers.contactEmail, 'careers.copycat@gmail.com');
 });
+
+test('siteConfig enforces Coming Soon state without fake APK links and concise 5-link navbar', () => {
+  assert.equal(siteConfig.product.apkDownloadUrl, '');
+  assert.equal(siteConfig.product.apkSha256, '');
+  assert.equal(siteConfig.navigation.links.length, 5);
+  assert.equal(siteConfig.pricing.tiers[0].badge, 'Coming Soon');
+});
+

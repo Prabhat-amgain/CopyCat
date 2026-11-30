@@ -28,6 +28,23 @@ test('resolveSupportCheckoutUrl prefers preset paymentUrl and enforces https', (
   );
 });
 
+test('resolveSupportCheckoutUrl supports per-tier and default env overrides', () => {
+  assert.equal(
+    resolveSupportCheckoutUrl({ amount: 10, label: 'Boost' }, '', {
+      defaultUrl: 'https://buymeacoffee.com/copycat',
+      tierUrls: { 10: 'https://buy.stripe.com/boost10' },
+    }),
+    'https://buy.stripe.com/boost10'
+  );
+  assert.equal(
+    resolveSupportCheckoutUrl({ amount: 3, label: 'Coffee' }, '', {
+      defaultUrl: 'https://buymeacoffee.com/copycat',
+      tierUrls: { 10: 'https://buy.stripe.com/boost10' },
+    }),
+    'https://buymeacoffee.com/copycat'
+  );
+});
+
 test('formatSupportAmount formats USD whole dollar preset cleanly', () => {
   assert.equal(formatSupportAmount(5), '$5');
   assert.equal(formatSupportAmount(25), '$25');

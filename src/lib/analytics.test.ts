@@ -7,6 +7,7 @@ import {
   trackDownloadCta,
   trackGoogleFormRedirect,
   trackSupportCta,
+  trackWaitlistSignup,
   type AnalyticsEvent,
 } from './analytics';
 
@@ -63,6 +64,20 @@ test('trackSupportCta records selected amount and checkout readiness', () => {
     amount: 10,
     source: 'support_section',
     hasLiveCheckout: false,
+  });
+});
+
+test('trackWaitlistSignup records domain and source without full PII email', () => {
+  clearTrackedEvents();
+  const evt = trackWaitlistSignup({
+    source: 'contact_section',
+    emailDomain: 'androidweekly.net',
+  });
+
+  assert.equal(evt.name, 'waitlist_signup');
+  assert.deepEqual(evt.properties, {
+    source: 'contact_section',
+    emailDomain: 'androidweekly.net',
   });
 });
 

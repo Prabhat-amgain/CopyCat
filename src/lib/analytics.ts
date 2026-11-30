@@ -9,7 +9,8 @@ export type GoogleFormType = 'contact' | 'careers';
 export type AnalyticsEventName =
   | 'download_cta_click'
   | 'google_form_redirect'
-  | 'support_cta_click';
+  | 'support_cta_click'
+  | 'waitlist_signup';
 
 export interface DownloadCtaProperties {
   source: DownloadCtaSource;
@@ -29,10 +30,16 @@ export interface SupportCtaProperties {
   hasLiveCheckout: boolean;
 }
 
+export interface WaitlistSignupProperties {
+  source: 'contact_section' | 'download_modal';
+  emailDomain: string;
+}
+
 export type AnalyticsEventProperties =
   | DownloadCtaProperties
   | GoogleFormRedirectProperties
-  | SupportCtaProperties;
+  | SupportCtaProperties
+  | WaitlistSignupProperties;
 
 export interface AnalyticsEvent {
   name: AnalyticsEventName;
@@ -52,6 +59,10 @@ declare global {
     plausible?: (
       eventName: string,
       options?: { props?: Record<string, unknown> }
+    ) => void;
+    va?: (
+      event: 'beforeSend' | 'event' | 'pageview',
+      properties?: unknown
     ) => void;
   }
 }
@@ -108,6 +119,13 @@ export function trackEvent(
     try {
       window.gtag?.('event', event.name, flatProps);
       window.plausible?.(event.name, { props: flatProps });
+      const vaData: Record<string, string | number | boolean> = {};
+      for (const [k, v] of Object.entries(flatProps)) {
+        if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') {
+          vaData[k] = v;
+        }
+      }
+      window.va?.('event', { name: event.name, data: vaData });
     } catch {
       // Safe fallback when third-party globals are blocked
     }
@@ -142,5 +160,14 @@ export function trackSupportCta(params: SupportCtaProperties): AnalyticsEvent {
     amount: params.amount,
     source: params.source,
     hasLiveCheckout: params.hasLiveCheckout,
+  });
+}
+
+export function trackWaitlistSignup(
+  params: WaitlistSignupProperties
+): AnalyticsEvent {
+  return trackEvent('waitlist_signup', {
+    source: params.source,
+    emailDomain: params.emailDomain,
   });
 }

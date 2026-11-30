@@ -6,10 +6,18 @@ export interface ModalProps {
   onClose: () => void;
   title: string;
   subtitle?: string;
+  maxWidthClass?: string;
   children: React.ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps) {
+export function Modal({
+  isOpen,
+  onClose,
+  title,
+  subtitle,
+  maxWidthClass = 'max-w-2xl',
+  children,
+}: ModalProps) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -43,7 +51,9 @@ export function Modal({ isOpen, onClose, title, subtitle, children }: ModalProps
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] shadow-xl dark:border-[#262626] dark:bg-[#141414]">
+      <div
+        className={`relative z-10 flex max-h-[88vh] w-full ${maxWidthClass} flex-col rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] shadow-xl dark:border-[#262626] dark:bg-[#141414]`}
+      >
         <div className="flex items-start justify-between gap-4 border-b border-[#EAEAEA] px-6 py-5 dark:border-[#262626]">
           <div>
             <h2
