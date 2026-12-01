@@ -76,6 +76,18 @@ export interface SupportPreset {
   paymentUrl?: string;
 }
 
+export interface NepalWalletConfig {
+  id: string;
+  accountName: string;
+  qrUrl: string;
+}
+
+export interface NepalSupportConfig {
+  presets: SupportPreset[];
+  esewa: NepalWalletConfig;
+  khalti: NepalWalletConfig;
+}
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -212,6 +224,8 @@ export interface SiteConfig {
     subheading: string;
     presets: SupportPreset[];
     defaultPaymentUrl: string;
+    paypalMerchantId: string;
+    nepal: NepalSupportConfig;
     fundingTitle: string;
     fundingPoints: string[];
     ctaLabel: string;

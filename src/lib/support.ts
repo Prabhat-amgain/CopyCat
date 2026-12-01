@@ -33,6 +33,71 @@ export function resolveSupportCheckoutUrl(
   return null;
 }
 
-export function formatSupportAmount(amount: number): string {
-  return `$${amount}`;
+export type SupportCurrency = 'USD' | 'NPR';
+
+export interface PayPalDonateOptions {
+  merchantId: string;
+  amount: number;
+  itemName?: string;
+  currencyCode?: string;
+}
+
+/**
+ * Builds an official PayPal hosted donation URL using the merchant's PayPal
+ * business/merchant ID or business email, safely URL-encoded.
+ */
+export function buildPayPalDonateUrl(
+  options: PayPalDonateOptions
+): string | null {
+  const merchantId = options.merchantId.trim();
+  if (!merchantId || /[\s<>"'`]/.test(merchantId)) {
+    return null;
+  }
+
+  const isMerchantCode = /^[A-Za-z0-9]{8,24}$/.test(merchantId);
+  const isMerchantEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(merchantId);
+  if (!isMerchantCode && !isMerchantEmail) {
+    return null;
+  }
+
+  if (!Number.isFinite(options.amount) || options.amount <= 0) {
+    return null;
+  }
+
+  const params = new URLSearchParams({
+    cmd: '_donations',
+    business: merchantId,
+    item_name: (options.itemName?.trim() || 'Support CopyCat').slice(0, 127),
+    amount: options.amount.toFixed(2),
+    currency_code: (options.currencyCode?.trim() || 'USD').toUpperCase(),
+    no_recurring: '1',
+  });
+
+  return `https://www.paypal.com/cgi-bin/webscr?${params.toString()}`;
+}
+
+/**
+ * Accepts only HTTPS external URLs or clean single-slash relative asset paths
+ * (e.g. /assets/nepal/esewa-qr.png) to prevent unsafe URL schemes.
+ */
+export function isSafeAssetUrl(rawUrl?: string): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+  if (/^https:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !/[\s<>"'`]/.test(trimmed)) {
+    return trimmed;
+  }
+  return null;
+}
+
+export function formatSupportAmount(
+  amount: number,
+  currency: SupportCurrency = 'USD'
+): string {
+  const formatted = new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: 0,
+  }).format(amount);
+  return currency === 'NPR' ? `NPR ${formatted}` : `$${formatted}`;
 }

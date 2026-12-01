@@ -293,8 +293,30 @@ export const siteConfig: SiteConfig = {
       { amount: 10, label: 'Boost', paymentUrl: viteEnv.VITE_SUPPORT_URL_10?.trim() || undefined },
       { amount: 25, label: 'Patron', paymentUrl: viteEnv.VITE_SUPPORT_URL_25?.trim() || undefined },
     ],
-    // Set VITE_SUPPORT_PAYMENT_URL in Vercel env vars or paste your live URL directly here:
-    defaultPaymentUrl: viteEnv.VITE_SUPPORT_PAYMENT_URL?.trim() || '',
+    // Defaults to CopyCat's live Ko-fi page; override anytime via VITE_SUPPORT_PAYMENT_URL in Vercel
+    defaultPaymentUrl:
+      viteEnv.VITE_SUPPORT_PAYMENT_URL?.trim() || 'https://ko-fi.com/supportcopycat',
+    paypalMerchantId: viteEnv.VITE_PAYPAL_MERCHANT_ID?.trim() || '724VM5DRA2AWY',
+    nepal: {
+      presets: [
+        { amount: 300, label: 'Coffee' },
+        { amount: 500, label: 'Tip' },
+        { amount: 1000, label: 'Boost' },
+        { amount: 2500, label: 'Patron' },
+      ],
+      esewa: {
+        id: viteEnv.VITE_NEPAL_ESEWA_ID?.trim() || '9845536267',
+        accountName: viteEnv.VITE_NEPAL_ESEWA_NAME?.trim() || 'Prabhat Amgain',
+        qrUrl:
+          viteEnv.VITE_NEPAL_ESEWA_QR_URL?.trim() ||
+          '/assets/aistudio/WhatsApp_Image_2026-12-01_at_13.26.56_14af610e.jpeg',
+      },
+      khalti: {
+        id: viteEnv.VITE_NEPAL_KHALTI_ID?.trim() || '',
+        accountName: viteEnv.VITE_NEPAL_KHALTI_NAME?.trim() || '',
+        qrUrl: viteEnv.VITE_NEPAL_KHALTI_QR_URL?.trim() || '',
+      },
+    },
     fundingTitle: 'What contributions fund',
     fundingPoints: [
       'Android 14–16 device & OEM compatibility testing',

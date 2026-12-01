@@ -28,6 +28,8 @@ export interface SupportCtaProperties {
   amount: number;
   source: 'support_section';
   hasLiveCheckout: boolean;
+  currency?: 'USD' | 'NPR';
+  provider?: 'kofi' | 'paypal' | 'esewa' | 'khalti' | 'direct';
 }
 
 export interface WaitlistSignupProperties {
@@ -160,6 +162,8 @@ export function trackSupportCta(params: SupportCtaProperties): AnalyticsEvent {
     amount: params.amount,
     source: params.source,
     hasLiveCheckout: params.hasLiveCheckout,
+    ...(params.currency ? { currency: params.currency } : {}),
+    ...(params.provider ? { provider: params.provider } : {}),
   });
 }
 
