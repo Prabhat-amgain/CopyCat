@@ -33,7 +33,9 @@ export function SupportSection() {
     globalPresets[1]?.amount ?? globalPresets[0]?.amount ?? 5
   );
   const [selectedNepalAmount, setSelectedNepalAmount] = useState<number>(
-    nepalPresets[1]?.amount ?? nepalPresets[0]?.amount ?? 500
+    nepalPresets.find((p) => p.amount === 100)?.amount ??
+      nepalPresets[0]?.amount ??
+      100
   );
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -63,6 +65,8 @@ export function SupportSection() {
   });
 
   const contactEmail = siteConfig.brand.contactEmail;
+  const kofiLogoUrl = isSafeAssetUrl(siteConfig.support.kofiLogoUrl);
+  const paypalLogoUrl = isSafeAssetUrl(siteConfig.support.paypalLogoUrl);
   const esewaWallet = siteConfig.support.nepal.esewa;
   const khaltiWallet = siteConfig.support.nepal.khalti;
 
@@ -239,12 +243,23 @@ export function SupportSection() {
                           provider: 'kofi',
                         })
                       }
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#E83330] px-6 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#C82320] active:bg-[#B01D1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#141414]"
+                      className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#E83330] px-5 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#C82320] active:bg-[#B01D1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] dark:focus-visible:ring-offset-[#141414]"
                     >
                       <Heart className="h-4 w-4" aria-hidden="true" />
                       <span>
-                        {siteConfig.support.ctaLabel} {formattedAmount} on Ko-fi
+                        {siteConfig.support.ctaLabel} {formattedAmount} on
                       </span>
+                      {kofiLogoUrl ? (
+                        <span className="inline-flex h-6 w-[66px] items-center justify-center overflow-hidden rounded bg-[#F4F1EC] px-1">
+                          <img
+                            src={kofiLogoUrl}
+                            alt="Ko-fi"
+                            className="h-20 w-16 max-w-none object-contain"
+                          />
+                        </span>
+                      ) : (
+                        <span>Ko-fi</span>
+                      )}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   ) : null}
@@ -263,9 +278,21 @@ export function SupportSection() {
                           provider: 'paypal',
                         })
                       }
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-[#111111] bg-[#FFFFFF] px-5 text-sm font-semibold text-[#111111] whitespace-nowrap transition-colors duration-150 hover:bg-[#111111] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] dark:border-[#FAFAFA] dark:bg-[#0A0A0A] dark:text-[#FAFAFA] dark:hover:bg-[#FAFAFA] dark:hover:text-[#111111]"
+                      className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-[#111111] bg-[#FFFFFF] px-4 text-sm font-semibold text-[#111111] whitespace-nowrap transition-colors duration-150 hover:bg-[#111111] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] dark:border-[#FAFAFA] dark:bg-[#0A0A0A] dark:text-[#FAFAFA] dark:hover:bg-[#FAFAFA] dark:hover:text-[#111111]"
                     >
-                      <span>Pay with PayPal ({formattedAmount})</span>
+                      <span>Pay with</span>
+                      {paypalLogoUrl ? (
+                        <span className="inline-flex h-6 w-[70px] items-center justify-center overflow-hidden rounded bg-[#FFFFFF] px-1">
+                          <img
+                            src={paypalLogoUrl}
+                            alt="PayPal"
+                            className="h-14 w-14 max-w-none object-contain"
+                          />
+                        </span>
+                      ) : (
+                        <span>PayPal</span>
+                      )}
+                      <span>({formattedAmount})</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   ) : null}
@@ -528,14 +555,29 @@ function NepalWalletCard({
 }: NepalWalletCardProps) {
   const configured = isWalletConfigured(wallet);
   const safeQr = isSafeAssetUrl(wallet.qrUrl);
+  const safeLogo = isSafeAssetUrl(wallet.logoUrl);
 
   return (
     <div className="flex flex-col justify-between rounded-md border border-[#EAEAEA] bg-[#F7F7F8] p-4 dark:border-[#262626] dark:bg-[#0A0A0A]">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="font-display text-sm font-bold text-[#111111] dark:text-[#FAFAFA]">
-            {name}
-          </span>
+          {safeLogo ? (
+            <span className="inline-flex h-8 items-center justify-center overflow-hidden rounded border border-[#EAEAEA] bg-[#FFFFFF] px-2.5 py-1 dark:border-[#262626]">
+              <img
+                src={safeLogo}
+                alt={name}
+                className={
+                  ctaName === 'eSewa'
+                    ? 'h-9 w-auto max-w-none object-contain'
+                    : 'h-5 w-auto object-contain'
+                }
+              />
+            </span>
+          ) : (
+            <span className="font-display text-sm font-bold text-[#111111] dark:text-[#FAFAFA]">
+              {name}
+            </span>
+          )}
           <span
             className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${
               configured
@@ -546,7 +588,7 @@ function NepalWalletCard({
             {configured ? 'Ready' : 'Setup Pending'}
           </span>
         </div>
-        <p className="mt-1 text-xs text-[#52525B] dark:text-[#A1A1AA]">
+        <p className="mt-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
           {subtitle}
         </p>
 

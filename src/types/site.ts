@@ -80,6 +80,7 @@ export interface NepalWalletConfig {
   id: string;
   accountName: string;
   qrUrl: string;
+  logoUrl?: string;
 }
 
 export interface NepalSupportConfig {
@@ -224,7 +225,9 @@ export interface SiteConfig {
     subheading: string;
     presets: SupportPreset[];
     defaultPaymentUrl: string;
+    kofiLogoUrl?: string;
     paypalMerchantId: string;
+    paypalLogoUrl?: string;
     nepal: NepalSupportConfig;
     fundingTitle: string;
     fundingPoints: string[];

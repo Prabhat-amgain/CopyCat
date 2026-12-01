@@ -296,9 +296,14 @@ export const siteConfig: SiteConfig = {
     // Defaults to CopyCat's live Ko-fi page; override anytime via VITE_SUPPORT_PAYMENT_URL in Vercel
     defaultPaymentUrl:
       viteEnv.VITE_SUPPORT_PAYMENT_URL?.trim() || 'https://ko-fi.com/supportcopycat',
+    kofiLogoUrl: '/assets/aistudio/image_4b60d1cd.png',
     paypalMerchantId: viteEnv.VITE_PAYPAL_MERCHANT_ID?.trim() || '724VM5DRA2AWY',
+    paypalLogoUrl: '/assets/aistudio/image_a1f686cf.png',
     nepal: {
       presets: [
+        { amount: 5, label: 'Mini' },
+        { amount: 50, label: 'Chai' },
+        { amount: 100, label: 'Snack' },
         { amount: 300, label: 'Coffee' },
         { amount: 500, label: 'Tip' },
         { amount: 1000, label: 'Boost' },
@@ -310,11 +315,13 @@ export const siteConfig: SiteConfig = {
         qrUrl:
           viteEnv.VITE_NEPAL_ESEWA_QR_URL?.trim() ||
           '/assets/aistudio/WhatsApp_Image_2026-12-01_at_13.26.56_14af610e.jpeg',
+        logoUrl: '/assets/aistudio/image_30784e1c.png',
       },
       khalti: {
         id: viteEnv.VITE_NEPAL_KHALTI_ID?.trim() || '',
         accountName: viteEnv.VITE_NEPAL_KHALTI_NAME?.trim() || '',
         qrUrl: viteEnv.VITE_NEPAL_KHALTI_QR_URL?.trim() || '',
+        logoUrl: '/assets/aistudio/image_0fa2aa6e.png',
       },
     },
     fundingTitle: 'What contributions fund',

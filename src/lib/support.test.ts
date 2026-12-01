@@ -90,15 +90,19 @@ test('isSafeAssetUrl accepts HTTPS and root-relative QR image paths only', () =>
 test('formatSupportAmount formats USD and NPR currencies cleanly', () => {
   assert.equal(formatSupportAmount(5), '$5');
   assert.equal(formatSupportAmount(25, 'USD'), '$25');
-  assert.equal(formatSupportAmount(500, 'NPR'), 'NPR 500');
-  assert.equal(formatSupportAmount(2500, 'NPR'), 'NPR 2,500');
+  assert.equal(formatSupportAmount(5, 'NPR'), 'Rs. 5');
+  assert.equal(formatSupportAmount(50, 'NPR'), 'Rs. 50');
+  assert.equal(formatSupportAmount(100, 'NPR'), 'Rs. 100');
+  assert.equal(formatSupportAmount(2500, 'NPR'), 'Rs. 2,500');
 });
 
 test('siteConfig includes live Ko-fi URL, PayPal Merchant ID, and Nepal eSewa defaults', () => {
   assert.equal(siteConfig.support.defaultPaymentUrl, 'https://ko-fi.com/supportcopycat');
   assert.equal(siteConfig.support.paypalMerchantId, '724VM5DRA2AWY');
-  assert.equal(siteConfig.support.nepal.presets.length, 4);
-  assert.equal(siteConfig.support.nepal.presets[0].amount, 300);
+  assert.deepEqual(
+    siteConfig.support.nepal.presets.map((p) => p.amount),
+    [5, 50, 100, 300, 500, 1000, 2500]
+  );
   assert.equal(siteConfig.support.nepal.esewa.id, '9845536267');
   assert.equal(siteConfig.support.nepal.esewa.accountName, 'Prabhat Amgain');
   assert.ok(isSafeAssetUrl(siteConfig.support.nepal.esewa.qrUrl));

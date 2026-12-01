@@ -99,5 +99,5 @@ export function formatSupportAmount(
   const formatted = new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 0,
   }).format(amount);
-  return currency === 'NPR' ? `NPR ${formatted}` : `$${formatted}`;
+  return currency === 'NPR' ? `Rs. ${formatted}` : `$${formatted}`;
 }

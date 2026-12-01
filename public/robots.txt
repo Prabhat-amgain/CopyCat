@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://copycat.app/sitemap.xml
+Sitemap: https://get-copycat.vercel.app/sitemap.xml
