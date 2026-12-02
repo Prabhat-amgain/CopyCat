@@ -7,7 +7,7 @@ test('buildCareerFormUrl replaces ROLE_PLACEHOLDER with URL-encoded role title',
   assert.ok(!url.includes('ROLE_PLACEHOLDER'));
   assert.ok(
     url.startsWith(
-      'https://docs.google.com/forms/d/e/1FAIpQLSeFViamVz7IIgXvg3dSbvlBXFmMDhgUZGLZFBJIlEUGKtoe4w/viewform?usp=pp_url&entry.2014140326='
+      'https://docs.google.com/forms/d/e/1FAIpQLSfeqwsjdJLFZ62H020bqiox3mYLoay-DJgIrrVxa61PCWVWBQ/viewform?usp=pp_url&entry.351221860='
     )
   );
   assert.ok(
@@ -17,7 +17,7 @@ test('buildCareerFormUrl replaces ROLE_PLACEHOLDER with URL-encoded role title',
 
 test('buildCareerFormUrl encodes General Application cleanly', () => {
   const url = buildCareerFormUrl('General Application');
-  assert.ok(url.endsWith('entry.2014140326=General%20Application'));
+  assert.ok(url.endsWith('entry.351221860=General%20Application'));
 });
 
 test('siteConfig contains exact live contact and careers emails', () => {

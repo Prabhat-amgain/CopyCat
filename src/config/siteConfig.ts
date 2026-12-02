@@ -483,7 +483,7 @@ export const siteConfig: SiteConfig = {
     ],
     employmentTypes: ['All', 'Full-Time', 'Internship', 'Contributor'],
     googleFormTemplateUrl:
-      'https://docs.google.com/forms/d/e/1FAIpQLSeFViamVz7IIgXvg3dSbvlBXFmMDhgUZGLZFBJIlEUGKtoe4w/viewform?usp=pp_url&entry.2014140326=ROLE_PLACEHOLDER',
+      'https://docs.google.com/forms/d/e/1FAIpQLSfeqwsjdJLFZ62H020bqiox3mYLoay-DJgIrrVxa61PCWVWBQ/viewform?usp=pp_url&entry.351221860=ROLE_PLACEHOLDER',
     roles: [
       {
         id: 'android-systems-engineer',
