@@ -7,6 +7,7 @@ import { ContactSection } from './components/ContactSection';
 import { DownloadApkModal } from './components/DownloadApkModal';
 import { FaqAccordion } from './components/FaqAccordion';
 import { FeaturesBento } from './components/FeaturesBento';
+import { FloatingSupportPill } from './components/FloatingSupportPill';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
@@ -15,7 +16,7 @@ import { Navbar } from './components/Navbar';
 import { PressKitModal } from './components/PressKitModal';
 import { PricingSection } from './components/PricingSection';
 import { PrivacyProof } from './components/PrivacyProof';
-import { SupportSection } from './components/SupportSection';
+import { SupportPage } from './components/SupportPage';
 import { UserGuidePage } from './components/UserGuidePage';
 import type { LegalDocument, SiteRoute } from './types/site';
 
@@ -37,6 +38,7 @@ function getRouteFromHash(): SiteRoute {
   if (typeof window === 'undefined') return 'home';
   if (window.location.hash === '#careers') return 'careers';
   if (window.location.hash === '#guide') return 'guide';
+  if (window.location.hash === '#support') return 'support';
   return 'home';
 }
 
@@ -87,7 +89,7 @@ export default function App() {
     const handleHashChange = () => {
       const nextRoute = getRouteFromHash();
       setActiveRoute(nextRoute);
-      if (nextRoute === 'careers' || nextRoute === 'guide') {
+      if (nextRoute === 'careers' || nextRoute === 'guide' || nextRoute === 'support') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -103,8 +105,9 @@ export default function App() {
   };
 
   const handleNavigate = (route: SiteRoute, href?: string) => {
-    if (route === 'careers' || route === 'guide') {
-      const targetHash = route === 'careers' ? '#careers' : '#guide';
+    if (route === 'careers' || route === 'guide' || route === 'support') {
+      const targetHash =
+        route === 'careers' ? '#careers' : route === 'guide' ? '#guide' : '#support';
       if (window.location.hash !== targetHash) {
         window.location.hash = targetHash;
       }
@@ -116,7 +119,11 @@ export default function App() {
     const sectionId = href?.startsWith('#') ? href.slice(1) : 'top';
     const wasOnSubpage = activeRoute !== 'home';
 
-    if (window.location.hash === '#careers' || window.location.hash === '#guide') {
+    if (
+      window.location.hash === '#careers' ||
+      window.location.hash === '#guide' ||
+      window.location.hash === '#support'
+    ) {
       window.history.pushState(null, '', href ?? '#top');
     }
     setActiveRoute('home');
@@ -178,6 +185,8 @@ export default function App() {
             onBackHome={() => handleNavigate('home', '#top')}
             onTryDemo={handleTryDemo}
           />
+        ) : activeRoute === 'support' ? (
+          <SupportPage onBackHome={() => handleNavigate('home', '#top')} />
         ) : (
           <>
             <Hero
@@ -190,7 +199,6 @@ export default function App() {
             <ComparisonSection />
             <PrivacyProof />
             <PricingSection onSelectPlan={handleSelectPlan} />
-            <SupportSection />
             <FaqAccordion onOpenGuide={handleOpenGuide} />
             <ContactSection />
             <Changelog />
@@ -202,6 +210,16 @@ export default function App() {
         onOpenLegalModal={(docId) => setActiveLegalDoc(docId)}
         onOpenPressKit={() => setPressKitOpen(true)}
         onNavigate={handleNavigate}
+      />
+
+      <FloatingSupportPill
+        visible={
+          activeRoute !== 'support' &&
+          !downloadModalOpen &&
+          !pressKitOpen &&
+          activeLegalDoc === null
+        }
+        onOpenSupport={() => handleNavigate('support', '#support')}
       />
 
       <DownloadApkModal

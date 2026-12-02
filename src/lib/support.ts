@@ -34,6 +34,27 @@ export function resolveSupportCheckoutUrl(
 }
 
 export type SupportCurrency = 'USD' | 'NPR';
+export type SupportRegion = 'global' | 'nepal';
+
+/**
+ * Automatically selects Nepal (NPR) for visitors in Nepal's timezone (Asia/Kathmandu)
+ * and defaults to Global (USD) everywhere else. Users can still switch anytime.
+ */
+export function detectDefaultSupportRegion(rawTimeZone?: string): SupportRegion {
+  let tz = rawTimeZone;
+  if (tz === undefined) {
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
+      tz = '';
+    }
+  }
+  const normalized = (tz ?? '').trim().toLowerCase();
+  if (normalized === 'asia/kathmandu' || normalized === 'asia/katmandu') {
+    return 'nepal';
+  }
+  return 'global';
+}
 
 export interface PayPalDonateOptions {
   merchantId: string;

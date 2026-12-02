@@ -8,7 +8,7 @@ export type IconKey =
 
 export type ExtractionMode = 'native' | 'ocr';
 
-export type SiteRoute = 'home' | 'careers' | 'guide';
+export type SiteRoute = 'home' | 'careers' | 'guide' | 'support';
 
 export interface NavLinkItem {
   label: string;

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { siteConfig } from '../config/siteConfig';
 import {
   buildPayPalDonateUrl,
+  detectDefaultSupportRegion,
   formatSupportAmount,
   isSafeAssetUrl,
   resolveSupportCheckoutUrl,
@@ -94,6 +95,14 @@ test('formatSupportAmount formats USD and NPR currencies cleanly', () => {
   assert.equal(formatSupportAmount(50, 'NPR'), 'Rs. 50');
   assert.equal(formatSupportAmount(100, 'NPR'), 'Rs. 100');
   assert.equal(formatSupportAmount(2500, 'NPR'), 'Rs. 2,500');
+});
+
+test('detectDefaultSupportRegion selects nepal for Kathmandu timezone and global otherwise', () => {
+  assert.equal(detectDefaultSupportRegion('Asia/Kathmandu'), 'nepal');
+  assert.equal(detectDefaultSupportRegion('asia/katmandu'), 'nepal');
+  assert.equal(detectDefaultSupportRegion('America/New_York'), 'global');
+  assert.equal(detectDefaultSupportRegion('Europe/London'), 'global');
+  assert.equal(detectDefaultSupportRegion(''), 'global');
 });
 
 test('siteConfig includes live Ko-fi URL, PayPal Merchant ID, and Nepal eSewa defaults', () => {

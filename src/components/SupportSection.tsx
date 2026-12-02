@@ -13,18 +13,26 @@ import { siteConfig } from '../config/siteConfig';
 import { trackGoogleFormRedirect, trackSupportCta } from '../lib/analytics';
 import {
   buildPayPalDonateUrl,
+  detectDefaultSupportRegion,
   formatSupportAmount,
   isSafeAssetUrl,
   resolveSupportCheckoutUrl,
+  type SupportRegion,
 } from '../lib/support';
 import type { NepalWalletConfig } from '../types/site';
 import { Modal } from './ui/Modal';
 
-type SupportRegion = 'global' | 'nepal';
 type NepalProvider = 'esewa' | 'khalti';
 
-export function SupportSection() {
-  const [region, setRegion] = useState<SupportRegion>('global');
+export interface SupportSectionProps {
+  /** When rendered inside dedicated SupportPage, omits duplicate section header. */
+  standalone?: boolean;
+}
+
+export function SupportSection({ standalone = false }: SupportSectionProps) {
+  const [region, setRegion] = useState<SupportRegion>(() =>
+    detectDefaultSupportRegion()
+  );
 
   const globalPresets = siteConfig.support.presets;
   const nepalPresets = siteConfig.support.nepal.presets;
@@ -128,24 +136,32 @@ export function SupportSection() {
   return (
     <section
       id="support"
-      className="scroll-mt-16 border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-24 dark:border-[#262626] dark:bg-[#0A0A0A]"
+      className={
+        standalone
+          ? 'border-b border-[#EAEAEA] bg-[#F7F7F8] py-10 sm:py-14 dark:border-[#262626] dark:bg-[#111111]'
+          : 'scroll-mt-16 border-b border-[#EAEAEA] bg-[#FFFFFF] py-14 sm:py-20 dark:border-[#262626] dark:bg-[#0A0A0A]'
+      }
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2
-            className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl dark:text-[#FAFAFA]"
-            style={{ textWrap: 'balance' }}
-          >
-            {siteConfig.support.heading}
-          </h2>
-          <p className="mt-3 text-base text-[#52525B] dark:text-[#A1A1AA]">
-            {siteConfig.support.subheading}
-          </p>
-        </div>
+        {!standalone && (
+          <div className="max-w-2xl">
+            <h2
+              className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl dark:text-[#FAFAFA]"
+              style={{ textWrap: 'balance' }}
+            >
+              {siteConfig.support.heading}
+            </h2>
+            <p className="mt-3 text-base text-[#52525B] dark:text-[#A1A1AA]">
+              {siteConfig.support.subheading}
+            </p>
+          </div>
+        )}
 
-        <div className="mt-10 grid overflow-hidden rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] lg:grid-cols-12 dark:border-[#262626] dark:bg-[#141414]">
+        <div
+          className={`${standalone ? '' : 'mt-10 '}grid overflow-hidden rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] lg:grid-cols-12 dark:border-[#262626] dark:bg-[#141414]`}
+        >
           {/* Left Panel — Region Toggle, Amount Selector & Payment Methods */}
-          <div className="flex min-w-0 flex-col justify-between border-b border-[#EAEAEA] p-7 sm:p-9 lg:col-span-7 lg:border-r lg:border-b-0 dark:border-[#262626]">
+          <div className="flex min-w-0 flex-col justify-between border-b border-[#EAEAEA] p-5 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0 dark:border-[#262626]">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs font-semibold tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
@@ -351,7 +367,7 @@ export function SupportSection() {
           </div>
 
           {/* Right Panel — What Support Funds */}
-          <div className="flex min-w-0 flex-col justify-between bg-[#F7F7F8] p-7 sm:p-9 lg:col-span-5 dark:bg-[#111111]">
+          <div className="flex min-w-0 flex-col justify-between bg-[#F7F7F8] p-5 sm:p-8 lg:col-span-5 dark:bg-[#111111]">
             <div>
               <h3 className="text-sm font-bold text-[#111111] dark:text-[#FAFAFA]">
                 {siteConfig.support.fundingTitle}
