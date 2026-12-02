@@ -617,6 +617,25 @@ export const siteConfig: SiteConfig = {
         ],
       },
       {
+        id: 'tech-lead',
+        title: 'Tech Lead',
+        department: 'Android Engineering',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Report directly to the founder to lead CopyCat’s engineering team, guide technical architecture, and manage day-to-day delivery across Android and web.',
+        responsibilities: [
+          'Partner directly with the founder to translate product vision into clear milestones, sprints, and release plans',
+          'Manage, mentor, and unblock Java, Android, and AI-assisted engineers through code reviews and daily check-ins',
+          'Own technical architecture, release quality, R8/privacy audits, and cross-device QA standards',
+        ],
+        requirements: [
+          '5+ years shipping production software with experience leading or managing engineers in a remote team',
+          'Strong technical depth in Java/Android architecture, Git workflows, testing, and release engineering',
+          'Clear communicator who balances hands-on coding with structured team management and founder alignment',
+        ],
+      },
+      {
         id: 'java-developer-remote',
         title: 'Java Developer',
         department: 'Android Engineering',

@@ -31,7 +31,12 @@ test('filterCareerRoles filters by department accurately', () => {
   );
   assert.deepEqual(
     fullTimeEngRoles.map((role) => role.id),
-    ['android-systems-engineer', 'java-developer-remote', 'ai-assisted-coder']
+    [
+      'android-systems-engineer',
+      'tech-lead',
+      'java-developer-remote',
+      'ai-assisted-coder',
+    ]
   );
 });
 
