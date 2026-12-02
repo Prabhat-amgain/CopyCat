@@ -25,10 +25,7 @@ const THEME_STORAGE_KEY = 'copycat-theme';
 function getInitialTheme(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark') return true;
-    if (saved === 'light') return false;
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
   } catch {
     return false;
   }
@@ -56,6 +53,10 @@ export default function App() {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.content = isDark ? '#0A0A0A' : '#FFFFFF';
     }
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
