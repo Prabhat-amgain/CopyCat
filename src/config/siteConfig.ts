@@ -345,6 +345,12 @@ export const siteConfig: SiteConfig = {
     heading: 'Frequently asked questions.',
     items: [
       {
+        id: 'vs-circle-to-search',
+        question: 'Why use CopyCat instead of Circle to Search or Google Lens?',
+        answer:
+          'Circle to Search and Google Lens upload a screenshot of your screen to cloud servers, require an internet connection, and Circle to Search is restricted to select newer phones. CopyCat works on any Android 8.0+ device 100% offline with zero INTERNET permission—keeping your chats, OTPs, and documents strictly on your phone—while adding ordered 1, 2, 3 multi-block selection, 1-tap Smart Chips for OTPs/URLs/emails, and private local copy history.',
+      },
+      {
         id: 'restricted-settings',
         question: 'Why does Android 13+ show "Restricted Setting" when enabling Accessibility?',
         answer:

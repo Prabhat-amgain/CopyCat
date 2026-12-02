@@ -355,6 +355,11 @@ export const userGuideSections: GuideSection[] = [
         title: 'Common Questions',
         faqs: [
           {
+            question: 'Why use CopyCat instead of Circle to Search or Google Lens?',
+            answer:
+              'Circle to Search and Google Lens upload a screenshot of your screen to cloud servers and require internet (and Circle to Search is limited to select newer phones). CopyCat runs 100% offline on any Android 8.0+ device with zero INTERNET permission, skips password fields automatically, and adds ordered 1, 2, 3 multi-select, Partial Text Selection with Smart OTP/URL/Email chips, and local copy history.',
+          },
+          {
             question: 'The top card says “Service paused” and the floating dot disappeared.',
             answer:
               'Android or your phone’s battery saver paused the background service. Tap Reconnect, toggle CopyCat Text Extractor OFF and back ON, then open Setup & reliability tips to set Battery to Unrestricted and keep Hide from Recent Apps + Keep-alive notification enabled.',
