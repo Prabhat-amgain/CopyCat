@@ -473,7 +473,14 @@ export const siteConfig: SiteConfig = {
     subheadline:
       'We build fast, offline Android tools. Remote-friendly, small team, direct impact.',
     contactEmail: 'careers.copycat@gmail.com',
-    departments: ['All', 'Android Engineering', 'Design', 'Growth', 'Legal'],
+    departments: [
+      'All',
+      'Android Engineering',
+      'Design',
+      'Growth',
+      'Legal',
+      'People & HR',
+    ],
     employmentTypes: ['All', 'Full-Time', 'Internship', 'Contributor'],
     googleFormTemplateUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSeFViamVz7IIgXvg3dSbvlBXFmMDhgUZGLZFBJIlEUGKtoe4w/viewform?usp=pp_url&entry.2014140326=ROLE_PLACEHOLDER',
@@ -607,6 +614,63 @@ export const siteConfig: SiteConfig = {
           'Strong portfolio across graphic design, motion/video editing, and digital content creation',
           'Proficiency in Figma, Illustrator/Photoshop, and modern short-form video tools',
           'Eye for clean, minimalist editorial aesthetics and clear product storytelling',
+        ],
+      },
+      {
+        id: 'java-developer-remote',
+        title: 'Java Developer',
+        department: 'Android Engineering',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Build and maintain CopyCat’s pure-Java Android features, local Room persistence, and fast, low-memory utility components.',
+        responsibilities: [
+          'Write clean, maintainable Java 17 Android code with zero Kotlin bloat or unnecessary dependencies',
+          'Build and harden UI flows, local Room database features, and on-device text processing utilities',
+          'Maintain comprehensive JUnit/Mockito unit tests and zero-warning Lint builds',
+        ],
+        requirements: [
+          'Strong command of core Java, OOP design, concurrency, and Android SDK fundamentals',
+          'Experience shipping reliable, performance-sensitive Android or JVM applications',
+          'Disciplined debugging habits with ADB, Logcat, and R8 release verification',
+        ],
+      },
+      {
+        id: 'ai-assisted-coder',
+        title: 'AI-Assisted Coder',
+        department: 'Android Engineering',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Ship features, fixes, and web/Android tooling rapidly using AI coding agents paired with strict human verification and testing.',
+        responsibilities: [
+          'Drive end-to-end feature delivery across CopyCat’s Android app and web presence using AI-assisted workflows',
+          'Review, refactor, and test every AI-generated change for edge cases, security, and offline privacy compliance',
+          'Build repeatable prompts, test suites, and QA checklists that raise engineering speed without sacrificing quality',
+        ],
+        requirements: [
+          'Hands-on track record building and shipping real software with modern AI coding assistants',
+          'Solid foundations in Java, TypeScript/React, Git workflows, and automated testing',
+          'High ownership mindset—never ships unverified code and debugs real-device issues methodically',
+        ],
+      },
+      {
+        id: 'hr-manager',
+        title: 'HR Manager',
+        department: 'People & HR',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Lead remote hiring, candidate experience, onboarding, and people operations for CopyCat’s distributed team.',
+        responsibilities: [
+          'Own end-to-end remote recruitment pipelines across engineering, design, legal, and growth roles',
+          'Run smooth onboarding, contributor agreements, and async team operations across time zones',
+          'Build clear, transparent HR policies, performance check-ins, and a respectful remote culture',
+        ],
+        requirements: [
+          'Experience managing hiring and people operations for remote-first software or startup teams',
+          'Strong communication, structured interviewing skills, and attention to confidentiality',
+          'Comfortable working closely with founders in a lean, fast-moving product team',
         ],
       },
     ],

@@ -132,7 +132,12 @@ export interface LegalDocument {
   }[];
 }
 
-export type CareerDepartment = 'Android Engineering' | 'Design' | 'Growth' | 'Legal';
+export type CareerDepartment =
+  | 'Android Engineering'
+  | 'Design'
+  | 'Growth'
+  | 'Legal'
+  | 'People & HR';
 export type CareerEmploymentType = 'Full-Time' | 'Internship' | 'Contributor';
 
 export interface CareerRole {

@@ -19,6 +19,20 @@ test('filterCareerRoles filters by department accurately', () => {
   const legalRoles = filterCareerRoles(siteConfig.careers.roles, 'Legal', 'All');
   assert.equal(legalRoles.length, 1);
   assert.equal(legalRoles[0].id, 'legal-licensing-specialist');
+
+  const hrRoles = filterCareerRoles(siteConfig.careers.roles, 'People & HR', 'All');
+  assert.equal(hrRoles.length, 1);
+  assert.equal(hrRoles[0].id, 'hr-manager');
+
+  const fullTimeEngRoles = filterCareerRoles(
+    siteConfig.careers.roles,
+    'Android Engineering',
+    'Full-Time'
+  );
+  assert.deepEqual(
+    fullTimeEngRoles.map((role) => role.id),
+    ['android-systems-engineer', 'java-developer-remote', 'ai-assisted-coder']
+  );
 });
 
 test('filterCareerRoles filters by both department and employment type', () => {
