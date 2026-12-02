@@ -1,12 +1,12 @@
 import React from 'react';
 import { siteConfig } from '../config/siteConfig';
-import type { LegalDocument } from '../types/site';
+import type { LegalDocument, SiteRoute } from '../types/site';
 import { BrandLogo } from './BrandLogo';
 
 export interface FooterProps {
   onOpenLegalModal: (docId: LegalDocument['id']) => void;
   onOpenPressKit: () => void;
-  onNavigate: (route: 'home' | 'careers', href?: string) => void;
+  onNavigate: (route: SiteRoute, href?: string) => void;
 }
 
 export function Footer({

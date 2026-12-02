@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Mail } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { trackGoogleFormRedirect } from '../lib/analytics';
 import { Modal } from './ui/Modal';
@@ -8,6 +8,7 @@ import { WaitlistForm } from './WaitlistForm';
 export interface DownloadApkModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenGuide?: () => void;
 }
 
 const sideloadSteps = [
@@ -29,7 +30,11 @@ const sideloadSteps = [
   },
 ];
 
-export function DownloadApkModal({ isOpen, onClose }: DownloadApkModalProps) {
+export function DownloadApkModal({
+  isOpen,
+  onClose,
+  onOpenGuide,
+}: DownloadApkModalProps) {
   const contactEmail = siteConfig.brand.contactEmail;
 
   return (
@@ -67,6 +72,21 @@ export function DownloadApkModal({ isOpen, onClose }: DownloadApkModalProps) {
               </li>
             ))}
           </ol>
+
+          {onOpenGuide && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenGuide();
+              }}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xs text-xs font-semibold text-[#E83330] transition-colors hover:text-[#C82320] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] cursor-pointer"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Read full User Guide &amp; Xiaomi/OEM keep-alive tips</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         {/* Live Early Access Waitlist & Support Handoff */}

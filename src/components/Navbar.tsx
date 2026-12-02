@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { trackDownloadCta } from '../lib/analytics';
+import type { SiteRoute } from '../types/site';
 import { BrandLogo } from './BrandLogo';
 import { Button } from './ui/Button';
 
 export interface NavbarProps {
   isDark: boolean;
-  activeRoute: 'home' | 'careers';
+  activeRoute: SiteRoute;
   onToggleTheme: () => void;
-  onNavigate: (route: 'home' | 'careers', href?: string) => void;
+  onNavigate: (route: SiteRoute, href?: string) => void;
   onPrimaryAction: () => void;
 }
 
@@ -33,7 +34,7 @@ export function Navbar({
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    route: 'home' | 'careers',
+    route: SiteRoute,
     href: string
   ) => {
     e.preventDefault();

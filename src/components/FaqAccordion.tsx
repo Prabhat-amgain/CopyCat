@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
-export function FaqAccordion() {
+export interface FaqAccordionProps {
+  onOpenGuide?: () => void;
+}
+
+export function FaqAccordion({ onOpenGuide }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(
     siteConfig.faq.items[0]?.id ?? null
   );
@@ -17,13 +21,25 @@ export function FaqAccordion() {
       className="scroll-mt-20 border-b border-[#EAEAEA] bg-[#F7F7F8] py-16 sm:py-24 dark:border-[#262626] dark:bg-[#111111]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h2
             className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl dark:text-[#FAFAFA]"
             style={{ textWrap: 'balance' }}
           >
             {siteConfig.faq.heading}
           </h2>
+
+          {onOpenGuide && (
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xs text-sm font-semibold text-[#E83330] transition-colors hover:text-[#C82320] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] sm:self-auto cursor-pointer"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>Full User Guide</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <div className="mt-10 divide-y divide-[#EAEAEA] rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] dark:divide-[#262626] dark:border-[#262626] dark:bg-[#141414]">

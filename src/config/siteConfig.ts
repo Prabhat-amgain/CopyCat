@@ -618,6 +618,7 @@ export const siteConfig: SiteConfig = {
         links: [
           { label: 'Features', href: '#features', route: 'home' },
           { label: 'How It Works', href: '#how-it-works', route: 'home' },
+          { label: 'User Guide', href: '#guide', route: 'guide' },
           { label: 'Comparison', href: '#comparison', route: 'home' },
           { label: 'Pricing', href: '#pricing', route: 'home' },
           { label: 'Support Us', href: '#support', route: 'home' },

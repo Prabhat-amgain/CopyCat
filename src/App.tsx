@@ -16,7 +16,8 @@ import { PressKitModal } from './components/PressKitModal';
 import { PricingSection } from './components/PricingSection';
 import { PrivacyProof } from './components/PrivacyProof';
 import { SupportSection } from './components/SupportSection';
-import type { LegalDocument } from './types/site';
+import { UserGuidePage } from './components/UserGuidePage';
+import type { LegalDocument, SiteRoute } from './types/site';
 
 const THEME_STORAGE_KEY = 'copycat-theme';
 
@@ -32,14 +33,16 @@ function getInitialTheme(): boolean {
   }
 }
 
-function getRouteFromHash(): 'home' | 'careers' {
+function getRouteFromHash(): SiteRoute {
   if (typeof window === 'undefined') return 'home';
-  return window.location.hash === '#careers' ? 'careers' : 'home';
+  if (window.location.hash === '#careers') return 'careers';
+  if (window.location.hash === '#guide') return 'guide';
+  return 'home';
 }
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
-  const [activeRoute, setActiveRoute] = useState<'home' | 'careers'>(getRouteFromHash);
+  const [activeRoute, setActiveRoute] = useState<SiteRoute>(getRouteFromHash);
   const [demoTriggerCount, setDemoTriggerCount] = useState(0);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocument['id'] | null>(null);
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
@@ -84,7 +87,7 @@ export default function App() {
     const handleHashChange = () => {
       const nextRoute = getRouteFromHash();
       setActiveRoute(nextRoute);
-      if (nextRoute === 'careers') {
+      if (nextRoute === 'careers' || nextRoute === 'guide') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -99,25 +102,26 @@ export default function App() {
     }
   };
 
-  const handleNavigate = (route: 'home' | 'careers', href?: string) => {
-    if (route === 'careers') {
-      if (window.location.hash !== '#careers') {
-        window.location.hash = '#careers';
+  const handleNavigate = (route: SiteRoute, href?: string) => {
+    if (route === 'careers' || route === 'guide') {
+      const targetHash = route === 'careers' ? '#careers' : '#guide';
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
       }
-      setActiveRoute('careers');
+      setActiveRoute(route);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     const sectionId = href?.startsWith('#') ? href.slice(1) : 'top';
-    const wasOnCareers = activeRoute === 'careers';
+    const wasOnSubpage = activeRoute !== 'home';
 
-    if (window.location.hash === '#careers') {
+    if (window.location.hash === '#careers' || window.location.hash === '#guide') {
       window.history.pushState(null, '', href ?? '#top');
     }
     setActiveRoute('home');
 
-    if (wasOnCareers) {
+    if (wasOnSubpage) {
       requestAnimationFrame(() => {
         if (sectionId === 'top') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -134,10 +138,18 @@ export default function App() {
 
   const handleTryDemo = () => {
     setDemoTriggerCount((c) => c + 1);
+    if (activeRoute !== 'home') {
+      handleNavigate('home', '#live-demo');
+      return;
+    }
     const demoEl = document.getElementById('live-demo');
     if (demoEl) {
       demoEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+  };
+
+  const handleOpenGuide = () => {
+    handleNavigate('guide', '#guide');
   };
 
   const handleSelectPlan = (planName: string) => {
@@ -161,6 +173,11 @@ export default function App() {
       <main>
         {activeRoute === 'careers' ? (
           <CareersPage onBackHome={() => handleNavigate('home', '#top')} />
+        ) : activeRoute === 'guide' ? (
+          <UserGuidePage
+            onBackHome={() => handleNavigate('home', '#top')}
+            onTryDemo={handleTryDemo}
+          />
         ) : (
           <>
             <Hero
@@ -169,12 +186,12 @@ export default function App() {
               demoTriggerCount={demoTriggerCount}
             />
             <FeaturesBento />
-            <HowItWorks />
+            <HowItWorks onOpenGuide={handleOpenGuide} />
             <ComparisonSection />
             <PrivacyProof />
             <PricingSection onSelectPlan={handleSelectPlan} />
             <SupportSection />
-            <FaqAccordion />
+            <FaqAccordion onOpenGuide={handleOpenGuide} />
             <ContactSection />
             <Changelog />
           </>
@@ -190,6 +207,7 @@ export default function App() {
       <DownloadApkModal
         isOpen={downloadModalOpen}
         onClose={() => setDownloadModalOpen(false)}
+        onOpenGuide={handleOpenGuide}
       />
 
       <LegalModal

@@ -8,10 +8,12 @@ export type IconKey =
 
 export type ExtractionMode = 'native' | 'ocr';
 
+export type SiteRoute = 'home' | 'careers' | 'guide';
+
 export interface NavLinkItem {
   label: string;
   href: string;
-  route?: 'home' | 'careers';
+  route?: SiteRoute;
   hasLiveDot?: boolean;
 }
 
@@ -268,7 +270,7 @@ export interface SiteConfig {
         label: string;
         href: string;
         modalId?: LegalDocument['id'] | 'press-kit';
-        route?: 'home' | 'careers';
+        route?: SiteRoute;
       }[];
     }[];
   };
