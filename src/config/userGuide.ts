@@ -108,12 +108,12 @@ export const userGuideSections: GuideSection[] = [
       {
         title: 'Android 13+ Sideloaded APK (“Restricted Settings”)',
         intro:
-          'If you installed CopyCat directly from an APK on Android 13 or newer, Android initially grays out Accessibility toggles for sideloaded apps:',
+          'If you installed CopyCat directly from an APK on Android 13 or newer, Android initially grays out Accessibility toggles for sideloaded apps. CopyCat displays a 2-step guide right in its top card while the service is off:',
         orderedSteps: [
-          'Open CopyCat → tap Setup & reliability tips → tap App Info.',
+          'Tap 1. Unlock in CopyCat’s top card (opens App Info directly).',
           'Tap the ⋮ (three-dot menu) in the top-right corner of App Info.',
           'Select Allow restricted settings and verify with your screen lock.',
-          'Return to Accessibility Settings and turn CopyCat Text Extractor ON.',
+          'Return to CopyCat, tap Enable, and turn CopyCat Text Extractor ON under Downloaded apps.',
         ],
       },
       {
@@ -247,16 +247,16 @@ export const userGuideSections: GuideSection[] = [
         intro:
           'Drag, flick, or tap the live preview dot inside Dot appearance to feel edge-snapping, idle fade, and haptics before saving:',
         colorPresets: [
-          { name: 'Signal Red', hex: '#E83330', note: 'Default' },
+          { name: 'Graphite', hex: '#5C5C63', note: 'Default' },
           { name: 'Monochrome White', hex: '#F2F2F4', note: 'Auto dark ink' },
           { name: 'Monochrome Black', hex: '#18181C' },
           { name: 'Cobalt Blue', hex: '#2563EB' },
-          { name: 'Graphite', hex: '#5C5C63' },
+          { name: 'Signal Red', hex: '#E83330' },
         ],
         bullets: [
           {
             label: '3 Dot Styles',
-            text: 'Choose Copy (classic document glyph), Frame (minimal scan reticle), or Ring (ultra-minimal concentric dot).',
+            text: 'Choose Ring (default — ultra-minimal concentric dot), Copy (classic document glyph), or Frame (minimal scan reticle).',
           },
           {
             label: 'Precision Sliders',
@@ -273,15 +273,15 @@ export const userGuideSections: GuideSection[] = [
           },
           {
             label: 'Fade & tuck when idle',
-            text: 'Subtly dims and tucks into the screen edge after 3 seconds of inactivity.',
+            text: 'Subtly dims and tucks into the screen edge after 2 seconds of inactivity.',
           },
           {
             label: 'Haptic feedback',
             text: 'Crisp tactile clicks on tap, edge snap, and block selection.',
           },
           {
-            label: 'Auto-hide on keyboard & landscape',
-            text: 'Steps out of the way automatically while typing or watching fullscreen videos and games.',
+            label: 'Auto-hide on keyboard & landscape (OFF by default)',
+            text: 'Keeps the floating dot visible across every app by default—opt in anytime if you prefer hiding it while typing or watching fullscreen videos.',
           },
           {
             label: 'Close overlay after copy',
@@ -289,11 +289,11 @@ export const userGuideSections: GuideSection[] = [
           },
           {
             label: 'Long-press dot action',
-            text: 'Assign holding the floating dot to launch Direct OCR, open Copy History, or Snooze the dot for 15 minutes.',
+            text: 'Assign holding the floating dot to launch Direct OCR (default), open Copy History, or Snooze the dot for 15 minutes.',
           },
           {
-            label: 'Multi-select join',
-            text: 'Join multiple selected blocks using Newline, Space, or Smart (same-row blocks stay on one line, paragraphs stay separated).',
+            label: 'Multi-select join (Newline · Space · Smart)',
+            text: 'Controls how multiple selected text blocks are stitched together when copied: Newline (default) puts each block on its own line; Space joins them on one line; Smart keeps same-row blocks separated by a space (e.g., “Total Rs. 500”) and starts a new line for separate rows. Tapping All always uses Smart order automatically.',
           },
           {
             label: 'Excluded apps',
