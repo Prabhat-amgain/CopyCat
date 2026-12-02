@@ -29,6 +29,7 @@ export const siteConfig: SiteConfig = {
       { label: 'Features', href: '#features', route: 'home' },
       { label: 'Privacy', href: '#privacy', route: 'home' },
       { label: 'Pricing', href: '#pricing', route: 'home' },
+      { label: 'Guide', href: '#guide', route: 'guide' },
       { label: 'Support', href: '#support', route: 'home' },
       { label: 'Careers', href: '#careers', route: 'careers', hasLiveDot: true },
     ],

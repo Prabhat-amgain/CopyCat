@@ -61,17 +61,17 @@ export function Navbar({
         >
           {siteConfig.navigation.links.map((link) => {
             const targetRoute = link.route ?? 'home';
-            const isCurrentCareers =
-              targetRoute === 'careers' && activeRoute === 'careers';
+            const isCurrentSubpage =
+              targetRoute !== 'home' && activeRoute === targetRoute;
 
             return (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, targetRoute, link.href)}
-                aria-current={isCurrentCareers ? 'page' : undefined}
+                aria-current={isCurrentSubpage ? 'page' : undefined}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E83330] rounded-xs dark:hover:text-[#FAFAFA] ${
-                  isCurrentCareers
+                  isCurrentSubpage
                     ? 'font-semibold text-[#111111] dark:text-[#FAFAFA]'
                     : ''
                 }`}
@@ -129,15 +129,15 @@ export function Navbar({
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {siteConfig.navigation.links.map((link) => {
               const targetRoute = link.route ?? 'home';
-              const isCurrentCareers =
-                targetRoute === 'careers' && activeRoute === 'careers';
+              const isCurrentSubpage =
+                targetRoute !== 'home' && activeRoute === targetRoute;
               return (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, targetRoute, link.href)}
                   className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-[#F7F7F8] dark:hover:bg-[#141414] ${
-                    isCurrentCareers
+                    isCurrentSubpage
                       ? 'text-[#E83330] font-semibold'
                       : 'text-[#111111] dark:text-[#FAFAFA]'
                   }`}
