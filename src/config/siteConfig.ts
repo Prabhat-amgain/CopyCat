@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
     stats: [
       { value: '<150ms', label: 'Speed' },
       { value: '100%', label: 'Offline' },
-      { value: '0', label: 'Permissions' },
+      { value: '0', label: 'Internet' },
     ],
   },
   demo: {
@@ -100,8 +100,8 @@ export const siteConfig: SiteConfig = {
         schematicRows: [
           { key: 'Trigger', value: 'Floating Dot / Quick Tile' },
           { key: 'Source', value: 'AccessibilityNodeInfo Tree' },
-          { key: 'Network', value: '0 Calls (Blocked by OS)' },
-          { key: 'Output', value: 'Plaintext Clipboard' },
+          { key: 'Overlay', value: 'TYPE_ACCESSIBILITY_OVERLAY' },
+          { key: 'Network', value: '0 Calls (Manifest Stripped)' },
         ],
         icon: 'zap',
       },
@@ -110,11 +110,11 @@ export const siteConfig: SiteConfig = {
         tabLabel: 'OCR Scanner',
         title: 'Offline OCR for images and PDFs.',
         description:
-          'Recognizes text baked into photos, videos, and scanned PDFs locally using ML Kit.',
-        schematicTitle: 'OCR Pipeline · Local NPU',
+          'Recognizes text baked into photos, videos, and scanned PDFs locally using bundled ML Kit Latin OCR.',
+        schematicTitle: 'OCR Pipeline · Local On-Device',
         schematicRows: [
-          { key: 'Capture', value: 'Volatile Memory Frame' },
-          { key: 'Engine', value: 'On-Device ML Kit v2' },
+          { key: 'Capture', value: 'Volatile RAM Frame' },
+          { key: 'Engine', value: 'Bundled ML Kit Latin OCR' },
           { key: 'Cloud Upload', value: 'None' },
           { key: 'Cleanup', value: 'Freed immediately on copy' },
         ],
@@ -123,15 +123,15 @@ export const siteConfig: SiteConfig = {
       {
         id: 'partial-substring',
         tabLabel: 'Substring',
-        title: 'Ordered multi-block and substring selection.',
+        title: 'Ordered multi-block, drag-sweep, and partial editing.',
         description:
-          'Tap blocks in sequence (1, 2, 3) or trim to an exact code or tracking ID.',
+          'Tap or drag across blocks in sequence (1, 2, 3), or long-press any block for Partial Text Selection with Smart OTP/URL/Email chips and instant case/trim transforms.',
         schematicTitle: 'Selection Buffer · Ordered',
         schematicRows: [
-          { key: 'Tap Order', value: '[1] Block → [2] Block' },
-          { key: 'Trim Mode', value: 'Word & Token Boundaries' },
-          { key: 'Join', value: 'Clean Plaintext' },
-          { key: 'Editor', value: 'Inline Trim Drawer' },
+          { key: 'Gestures', value: 'Tap, Drag-Sweep & Long-Press' },
+          { key: 'Smart Chips', value: 'OTPs, URLs, Emails & Phones' },
+          { key: 'Transforms', value: 'Trim, Title, UPPER, lower' },
+          { key: 'Editor', value: 'Partial Text Selection Modal' },
         ],
         icon: 'scissors',
       },
@@ -140,12 +140,12 @@ export const siteConfig: SiteConfig = {
         tabLabel: 'Triggers',
         title: 'Edge-snapping dot or Quick Settings tile.',
         description:
-          'Keep a subtle translucent dot on your screen edge or trigger on demand from Quick Settings.',
+          'Keep a customizable translucent dot on your screen edge or trigger on demand from Quick Settings—even after clearing Recent Apps.',
         schematicTitle: 'Trigger Profile · Zero Idle Drain',
         schematicRows: [
-          { key: 'Dot Size', value: '20dp–36dp configurable' },
-          { key: 'Wake Locks', value: '0' },
-          { key: 'Quick Tile', value: 'Android 7.0+ TileService' },
+          { key: 'Dot Size', value: '32dp–64dp configurable' },
+          { key: 'Keep-Alive', value: 'Survives Recents Clear' },
+          { key: 'Quick Tile', value: 'Android 8.0+ TileService' },
           { key: 'Idle Drain', value: '0.0% measured' },
         ],
         icon: 'circleDot',
@@ -207,39 +207,45 @@ export const siteConfig: SiteConfig = {
   privacy: {
     heading: 'Privacy enforced by Android, not a promise.',
     subheading:
-      'CopyCat omits the internet permission from AndroidManifest.xml so network access is technically impossible.',
+      'CopyCat explicitly strips INTERNET and ACCESS_NETWORK_STATE in AndroidManifest.xml so outbound network access is blocked by Android at the OS level.',
     badgeText: '0 INTERNET PERMISSIONS',
     manifestTitle: 'AndroidManifest.xml',
     manifestSnippet: `<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.copycat.utility">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.copycat.app">
 
-  <!-- Intentionally OMITTED: android.permission.INTERNET -->
-  <!-- Intentionally OMITTED: ACCESS_NETWORK_STATE -->
+  <!-- Strictly stripped from merged manifest (even from dependencies) -->
+  <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
 
-  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+  <!-- Offline-only services (no SYSTEM_ALERT_WINDOW needed: uses Accessibility overlay) -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-  <application
-      android:allowBackup="false"
-      android:networkSecurityConfig="@xml/deny_all_traffic">
-      ...
+  <application android:label="@string/app_name">
+      <service
+          android:name=".service.CopyCatAccessibilityService"
+          android:foregroundServiceType="specialUse"
+          android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" />
   </application>
 </manifest>`,
     guarantees: [
       {
         title: 'Zero Network Capability',
         detail:
-          'Without android.permission.INTERNET, Android blocks every outbound socket at the OS level.',
+          'With INTERNET and ACCESS_NETWORK_STATE stripped via tools:node="remove", Android blocks every outbound socket at the OS level.',
       },
       {
-        title: 'RAM-Only Buffers',
+        title: 'RAM-Only Capture & Local Storage',
         detail:
-          'Captured text and OCR frames live only in RAM and clear the instant you copy or close.',
+          'Screen captures exist only in volatile RAM during OCR and clear immediately; optional copy history stays strictly on-device in Room.',
       },
       {
-        title: 'Zero Trackers',
+        title: 'Zero Trackers & No Draw-Over-Apps Hack',
         detail:
-          'No analytics SDKs, crash reporters, or ads. Checksums ship with every APK.',
+          'No analytics SDKs, crash reporters, or ads—and overlays use TYPE_ACCESSIBILITY_OVERLAY without needing SYSTEM_ALERT_WINDOW.',
       },
     ],
   },
@@ -250,16 +256,18 @@ export const siteConfig: SiteConfig = {
         id: 'free-core',
         name: 'Free Core',
         badge: 'Coming Soon',
-        tagline: 'Everyday native screen text copying, launching soon as a direct APK.',
+        tagline: 'Full offline screen copying—native extraction, ML Kit OCR, and smart partial editing.',
         price: '$0',
         billingNote: 'Free forever · APK coming soon',
         highlighted: true,
         ctaLabel: 'APK Coming Soon',
         features: [
-          'Native text extraction (<150ms)',
-          'Floating dot & Quick Settings tile',
-          'Multi-block 1, 2, 3 tap ordering',
-          '100% offline with zero ads',
+          'Native UI text extraction (<150ms)',
+          'On-device ML Kit Latin OCR for photos, videos & PDFs',
+          'Ordered 1, 2, 3 tap & finger drag-sweep selection',
+          'Partial Text Selection with Smart OTP/URL/Email chips',
+          'Custom floating dot, Quick Tile & local copy history',
+          '100% offline with zero internet permissions & zero ads',
         ],
       },
       {
@@ -267,18 +275,17 @@ export const siteConfig: SiteConfig = {
         name: 'Pro Waitlist',
         badge: 'Coming Soon',
         tagline:
-          'Upcoming one-time upgrade adding offline OCR, smart extractors, and custom triggers.',
+          'Planned one-time upgrade for multi-script OCR packs, custom extractors, and power workflows.',
         price: 'Waitlist',
         billingNote: 'Planned one-time unlock · No subscription',
         highlighted: false,
         ctaLabel: 'Join Pro Waitlist',
         features: [
           'Everything in Free Core',
-          'On-device ML Kit OCR for photos, videos & scanned PDFs',
-          'Inline word & character substring trimmer',
-          'Smart auto-pickers for OTPs, URLs, emails & tracking IDs',
-          'Custom floating dot size, opacity & haptic feedback',
-          'Local-only clipboard history & auto-clear timer',
+          'Multi-script offline OCR packs (Devanagari, CJK & Arabic)',
+          'Custom regex & smart token extractor templates',
+          'Encrypted local history export & backup',
+          'Per-app gesture profiles & advanced automation rules',
           'Offline license key with zero Play Services check',
         ],
       },
@@ -447,9 +454,9 @@ export const siteConfig: SiteConfig = {
       { label: 'Network Access', value: '0 Internet Permissions' },
     ],
     palette: [
-      { name: 'Ink Black', hex: '#111111', role: 'Primary brand & light ink' },
-      { name: 'Pure White', hex: '#FFFFFF', role: 'Editorial canvas & dark mark' },
-      { name: 'Signal Red', hex: '#E83330', role: 'Brand dot & primary CTA' },
+      { name: 'Neutral Obsidian', hex: '#141417', role: 'Dark surface & overlay pill' },
+      { name: 'Editorial White', hex: '#FFFFFF', role: 'Light canvas & crisp stroke' },
+      { name: 'Signal Red', hex: '#E83330', role: 'Floating dot & primary CTA' },
       { name: 'Overlay Blue', hex: '#2196F3', role: 'Android selection highlight' },
     ],
     pressEmail: 'info.copycat.app@gmail.com',
@@ -459,7 +466,7 @@ export const siteConfig: SiteConfig = {
     subheadline:
       'We build fast, offline Android tools. Remote-friendly, small team, direct impact.',
     contactEmail: 'careers.copycat@gmail.com',
-    departments: ['All', 'Android Engineering', 'Design', 'Growth'],
+    departments: ['All', 'Android Engineering', 'Design', 'Growth', 'Legal'],
     employmentTypes: ['All', 'Full-Time', 'Internship', 'Contributor'],
     googleFormTemplateUrl:
       'https://docs.google.com/forms/d/e/1FAIpQLSeFViamVz7IIgXvg3dSbvlBXFmMDhgUZGLZFBJIlEUGKtoe4w/viewform?usp=pp_url&entry.2014140326=ROLE_PLACEHOLDER',
@@ -557,6 +564,44 @@ export const siteConfig: SiteConfig = {
           'Clean, well-tested pull requests',
         ],
       },
+      {
+        id: 'legal-licensing-specialist',
+        title: 'Legal & Licensing Specialist',
+        department: 'Legal',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Own CopyCat’s software licensing, privacy compliance, Terms of Service, and app store legal governance.',
+        responsibilities: [
+          'Draft and maintain software licenses, Terms of Service, Privacy Policy, and Pro unlock terms',
+          'Audit third-party open-source dependencies (AndroidX, ML Kit, Room) for license compliance',
+          'Advise on global app store policies, trademark protection, and user privacy regulations',
+        ],
+        requirements: [
+          'Experience with software licensing, digital product law, or technology legal compliance',
+          'Familiarity with open-source licenses (Apache-2.0, MIT) and mobile app store policies',
+          'Ability to write clear, plain-language legal documentation for users and contributors',
+        ],
+      },
+      {
+        id: 'content-graphics-creator',
+        title: 'Content Creator & Graphic Designer',
+        department: 'Design',
+        type: 'Full-Time',
+        location: 'Remote',
+        summary:
+          'Produce launch visuals, short-form product demos, social graphics, and editorial brand assets for CopyCat.',
+        responsibilities: [
+          'Create crisp product showcase graphics, release banners, and store/social media visuals',
+          'Produce short-form demo videos and walkthroughs highlighting CopyCat’s offline workflows',
+          'Maintain visual consistency across CopyCat’s brand palette, typography, and press kit',
+        ],
+        requirements: [
+          'Strong portfolio across graphic design, motion/video editing, and digital content creation',
+          'Proficiency in Figma, Illustrator/Photoshop, and modern short-form video tools',
+          'Eye for clean, minimalist editorial aesthetics and clear product storytelling',
+        ],
+      },
     ],
     generalRole: {
       title: "Don't see your role?",
@@ -650,11 +695,11 @@ export const siteConfig: SiteConfig = {
       sections: [
         {
           heading: 'v1.0 Free Core — Coming Soon',
-          body: 'Signed direct APK featuring <150ms AccessibilityNodeInfo text extraction, floating dot, Quick Tile, Android 15 edge-to-edge polish, and zero INTERNET permission.',
+          body: 'Signed direct APK featuring <150ms Native UI extraction, bundled on-device ML Kit Latin OCR, top/bottom dockable overlay toolbar, Partial Text Selection with Smart Chips, Recents keep-alive protection, and zero INTERNET permission.',
         },
         {
           heading: 'v1.1 Pro Unlock — Planned',
-          body: 'Optional one-time offline upgrade adding on-device ML Kit OCR for photos and scanned PDFs, word-level substring trimming, and smart OTP/URL extractors.',
+          body: 'Optional one-time offline upgrade adding multi-script offline OCR packs (Devanagari, CJK, Arabic), custom smart extractor rules, encrypted local backup/export, and per-app automation.',
         },
       ],
     },

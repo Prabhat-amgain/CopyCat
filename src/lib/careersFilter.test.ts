@@ -9,9 +9,16 @@ test('filterCareerRoles returns all roles when both filters are All', () => {
 });
 
 test('filterCareerRoles filters by department accurately', () => {
-  const result = filterCareerRoles(siteConfig.careers.roles, 'Design', 'All');
-  assert.equal(result.length, 1);
-  assert.equal(result[0].id, 'product-designer');
+  const designRoles = filterCareerRoles(siteConfig.careers.roles, 'Design', 'All');
+  assert.equal(designRoles.length, 2);
+  assert.deepEqual(
+    designRoles.map((role) => role.id),
+    ['product-designer', 'content-graphics-creator']
+  );
+
+  const legalRoles = filterCareerRoles(siteConfig.careers.roles, 'Legal', 'All');
+  assert.equal(legalRoles.length, 1);
+  assert.equal(legalRoles[0].id, 'legal-licensing-specialist');
 });
 
 test('filterCareerRoles filters by both department and employment type', () => {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, Download, Mail } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import pressNativeOverlayUrl from '../assets/images/press_native_overlay_1796031504388.jpg';
 import { Modal } from './ui/Modal';
 
 export interface PressKitModalProps {
@@ -54,28 +53,28 @@ const BRAND_ASSETS: BrandAssetItem[] = [
 
 const PRESS_SCREENSHOTS: ScreenshotAssetItem[] = [
   {
-    id: 'native-selection',
-    title: 'Native Multi-Block',
-    caption: 'Ordered 1 & 2 block capture',
-    src: '/assets/press/copycat-native-selection.png',
-    alt: 'CopyCat Native UI overlay selecting social caption block 1 and SMS code block 2',
-    downloadName: 'copycat-native-selection.png',
+    id: 'overlay-toolbar',
+    title: 'Top-Docked Overlay',
+    caption: 'Live scan & pill toolbar',
+    src: '/assets/press/copycat-overlay-toolbar.png',
+    alt: 'Real Android screenshot of CopyCat v1.0 top-docked obsidian action toolbar and blue text highlight boxes',
+    downloadName: 'copycat-overlay-toolbar.png',
   },
   {
-    id: 'ocr-trim',
-    title: 'OCR & Word Trimmer',
-    caption: 'Dark mode image scan drawer',
-    src: '/assets/press/copycat-ocr-trim.png',
-    alt: 'CopyCat dark mode OCR Scan selecting embedded recipe text with word-boundary trimmer open',
-    downloadName: 'copycat-ocr-trim.png',
+    id: 'multi-select',
+    title: 'Ordered Multi-Select',
+    caption: 'Numbered 1 & 2 tap badges',
+    src: '/assets/press/copycat-multi-select.png',
+    alt: 'Real Android screenshot of CopyCat v1.0 selecting multiple blocks with numbered badges 1 and 2 and Copy (2) active',
+    downloadName: 'copycat-multi-select.png',
   },
   {
-    id: 'android-overlay',
-    title: 'Android Screen Overlay',
-    caption: 'Floating trigger & selection UI',
-    src: pressNativeOverlayUrl,
-    alt: 'Android dark-mode screen showing CopyCat numbered blue text overlays over recipe and SMS verification code',
-    downloadName: 'copycat-android-overlay.jpg',
+    id: 'partial-edit',
+    title: 'Partial Text Selection',
+    caption: 'Inline editor & text transforms',
+    src: '/assets/press/copycat-partial-edit.png',
+    alt: 'Real Android screenshot of CopyCat v1.0 Partial Text Selection modal with Trim, Title Case, UPPER, and lower chips',
+    downloadName: 'copycat-partial-edit.png',
   },
 ];
 
