@@ -15,7 +15,7 @@ const sideloadSteps = [
   {
     step: '01',
     title: 'Install the signed APK',
-    detail: 'Open the direct APK on Android 8.0–15+ once release builds go live.',
+    detail: 'Open the direct APK on Android 8.0-15+ once release builds go live.',
   },
   {
     step: '02',
@@ -41,19 +41,19 @@ export function DownloadApkModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={`${siteConfig.brand.name} APK — Coming Soon`}
+      title={`${siteConfig.brand.name} APK: Coming Soon`}
       subtitle={`${siteConfig.product.minAndroidVersion} · ${siteConfig.product.apkFileSize} · Zero Internet Permission`}
     >
       <div className="space-y-6">
         <p className="text-[15px] leading-[1.65] text-[#52525B] dark:text-[#A1A1AA]">
           We&apos;re finishing the first signed Free Core APK build. Join our early-access
-          form below to get notified the moment the installer drops—no trackers, zero ads.
+          form below to get notified the moment the installer drops. No trackers, zero ads.
         </p>
 
         {/* Compact 3-Step Sideload Preparation Guide */}
         <div className="rounded-md border border-[#EAEAEA] bg-[#F7F7F8] p-4 sm:p-5 dark:border-[#262626] dark:bg-[#0A0A0A]">
           <p className="text-xs font-semibold tracking-wide text-[#111111] dark:text-[#FAFAFA]">
-            How sideloading will work on Android 13–15+
+            How sideloading will work on Android 13-15+
           </p>
           <ol className="mt-3.5 space-y-3">
             {sideloadSteps.map((item) => (

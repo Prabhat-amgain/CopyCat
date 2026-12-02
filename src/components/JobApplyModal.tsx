@@ -57,7 +57,7 @@ export function JobApplyModal({ isOpen, role, onClose }: JobApplyModalProps) {
           </ul>
         </div>
 
-        {/* Bottom Action Bar — Live Pre-filled Google Forms Redirect */}
+        {/* Bottom Action Bar: Live Pre-filled Google Forms Redirect */}
         <div className="border-t border-[#EAEAEA] pt-5 dark:border-[#262626]">
           <a
             href={applyUrl}

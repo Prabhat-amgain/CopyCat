@@ -1,6 +1,6 @@
 {
   "name": "CopyCat",
-  "description": "Copy any text on any Android screen in one tap. 100% offline screen text extraction and on-device OCR utility for Android 8–15+.",
+  "description": "Copy any text on any Android screen in one tap. 100% offline screen text extraction and on-device OCR utility for Android 8-15+.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

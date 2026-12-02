@@ -92,7 +92,7 @@ export function parseFormSubmitResponse(
       ok: false,
       needsActivation: true,
       error:
-        'Waitlist inbox activation is pending—a verification link was just sent to info.copycat.app@gmail.com. Once clicked, signups deliver immediately.',
+        'Waitlist inbox activation is pending. A verification link was just sent to info.copycat.app@gmail.com. Once clicked, signups deliver immediately.',
     };
   }
 

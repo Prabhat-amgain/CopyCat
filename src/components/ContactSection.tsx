@@ -38,7 +38,7 @@ export function ContactSection() {
 
         {/* 2-Column Pathao-Minimal Hairline Layout */}
         <div className="mt-10 grid overflow-hidden rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] lg:grid-cols-12 dark:border-[#262626] dark:bg-[#141414]">
-          {/* Left Panel — Waitlist & Inquiries (Primary) */}
+          {/* Left Panel: Waitlist & Inquiries (Primary) */}
           <div className="flex min-w-0 flex-col justify-between border-b border-[#EAEAEA] p-7 sm:p-9 lg:col-span-7 lg:border-r lg:border-b-0 dark:border-[#262626]">
             <div>
               <h3
@@ -81,7 +81,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Panel — Direct Email (Secondary) */}
+          {/* Right Panel: Direct Email (Secondary) */}
           <div className="flex min-w-0 flex-col justify-between bg-[#FFFFFF] p-7 sm:p-9 lg:col-span-5 dark:bg-[#141414]">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#52525B] dark:text-[#A1A1AA]">

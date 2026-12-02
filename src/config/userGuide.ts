@@ -59,7 +59,7 @@ export const userGuideSections: GuideSection[] = [
     number: '01',
     title: 'Overview & Offline Privacy',
     summary:
-      'CopyCat puts a customizable floating dot on your screen (plus a Quick Settings tile and silent notification shortcut) so you can highlight and copy unselectable text from any app, image, or PDF—strictly on-device.',
+      'CopyCat puts a customizable floating dot on your screen (plus a Quick Settings tile and silent notification shortcut) so you can highlight and copy unselectable text from any app, image, or PDF, strictly on-device.',
     subsections: [
       {
         title: '100% Offline Privacy Guarantee',
@@ -75,7 +75,7 @@ export const userGuideSections: GuideSection[] = [
           },
           {
             label: 'Zero Background Monitoring',
-            text: 'CopyCat only reads your screen at the exact moment you tap the dot or scan trigger—never continuously in the background.',
+            text: 'CopyCat only reads your screen at the exact moment you tap the dot or scan trigger. It never reads continuously in the background.',
           },
           {
             label: 'Private Local History',
@@ -98,7 +98,7 @@ export const userGuideSections: GuideSection[] = [
           'Open CopyCat and tap Enable on the top Service off card.',
           'In Android Accessibility Settings, find CopyCat Text Extractor (usually under Downloaded apps or Installed services).',
           'Turn CopyCat Text Extractor ON and confirm the Android system prompt.',
-          'Return to CopyCat — the top card turns green (Service active) and the floating dot appears on your screen edge.',
+          'Return to CopyCat. The top card turns green (Service active) and the floating dot appears on your screen edge.',
         ],
         callout: {
           title: 'Why Accessibility instead of “Draw over other apps”?',
@@ -131,7 +131,7 @@ export const userGuideSections: GuideSection[] = [
             setting: 'Keep-alive notification',
             defaultValue: 'ON',
             description:
-              'Runs a silent, hidden-from-lockscreen foreground notification that shields the service from “Clear All” and RAM cleaners—and adds a 1-tap Scan screen shortcut.',
+              'Runs a silent, hidden-from-lockscreen foreground notification that shields the service from “Clear All” and RAM cleaners. It also adds a 1-tap Scan screen shortcut.',
           },
           {
             setting: 'Battery optimization',
@@ -221,15 +221,15 @@ export const userGuideSections: GuideSection[] = [
           },
           {
             label: 'Native',
-            text: 'Strictly reads the Android Accessibility text tree—fastest option for social feeds, messaging apps, and browsers.',
+            text: 'Strictly reads the Android Accessibility text tree. Fastest option for social feeds, messaging apps, and browsers.',
           },
           {
             label: 'OCR',
-            text: 'Runs bundled on-device ML Kit Latin OCR on every scan—ideal for images, PDFs, thumbnails, and games.',
+            text: 'Runs bundled on-device ML Kit Latin OCR on every scan. Ideal for images, PDFs, thumbnails, and games.',
           },
         ],
         callout: {
-          title: 'Android 8–10 vs. Android 11+ OCR Capture',
+          title: 'Android 8-10 vs. Android 11+ OCR Capture',
           body: 'On Android 11 and newer, OCR captures seamlessly via Accessibility with zero extra prompts. On Android 8, 9, and 10, Android asks once for screen-capture permission.',
         },
       },
@@ -256,7 +256,7 @@ export const userGuideSections: GuideSection[] = [
         bullets: [
           {
             label: '3 Dot Styles',
-            text: 'Choose Ring (default — ultra-minimal concentric dot), Copy (classic document glyph), or Frame (minimal scan reticle).',
+            text: 'Choose Ring (default: ultra-minimal concentric dot), Copy (classic document glyph), or Frame (minimal scan reticle).',
           },
           {
             label: 'Precision Sliders',
@@ -281,7 +281,7 @@ export const userGuideSections: GuideSection[] = [
           },
           {
             label: 'Auto-hide on keyboard & landscape (OFF by default)',
-            text: 'Keeps the floating dot visible across every app by default—opt in anytime if you prefer hiding it while typing or watching fullscreen videos.',
+            text: 'Keeps the floating dot visible across every app by default. Opt in anytime if you prefer hiding it while typing or watching fullscreen videos.',
           },
           {
             label: 'Close overlay after copy',
@@ -308,7 +308,7 @@ export const userGuideSections: GuideSection[] = [
     number: '05',
     title: 'Copy History & Themes',
     summary:
-      'Review, search, pin, edit, or merge your recent clips locally—and switch between four neutral themes designed for zero glare.',
+      'Review, search, pin, edit, or merge your recent clips locally, and switch between four neutral themes designed for zero glare.',
     subsections: [
       {
         title: 'Managing Copy History (Recent Clips)',
@@ -370,12 +370,12 @@ export const userGuideSections: GuideSection[] = [
               'Android’s FLAG_SECURE protection intentionally blocks screen capture for all apps on protected screens. Switch to Native mode if standard UI labels are visible; DRM video and protected banking canvases cannot be captured via OCR.',
           },
           {
-            question: 'I enabled “Hide from Recent Apps” — how do I open CopyCat settings again?',
+            question: 'I enabled “Hide from Recent Apps”. How do I open CopyCat settings again?',
             answer:
               'Tap the CopyCat app icon on your home screen or app drawer, or tap the silent “CopyCat active” notification in your notification shade.',
           },
           {
-            question: 'I snoozed the floating dot by long-pressing it — how do I bring it back early?',
+            question: 'I snoozed the floating dot by long-pressing it. How do I bring it back early?',
             answer:
               'Open CopyCat and tap Resume on the snooze banner inside the Floating dot card (or wait 15 minutes for it to return automatically).',
           },

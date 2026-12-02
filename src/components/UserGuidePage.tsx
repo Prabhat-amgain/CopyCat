@@ -339,7 +339,7 @@ export function UserGuidePage({ onBackHome, onTryDemo }: UserGuidePageProps) {
                     Want to try these gestures right now?
                   </h3>
                   <p className="mt-1.5 max-w-xl text-sm leading-[1.7] text-[#52525B] dark:text-[#A1A1AA]">
-                    Test the floating dot, top/bottom toolbar, OCR toggle, and Partial Text Selection in our interactive simulator—or email{' '}
+                    Test the floating dot, top/bottom toolbar, OCR toggle, and Partial Text Selection in our interactive simulator, or email{' '}
                     <a
                       href={`mailto:${contactEmail}`}
                       className="font-semibold text-[#111111] underline underline-offset-2 hover:text-[#E83330] dark:text-[#FAFAFA] dark:hover:text-[#E83330]"

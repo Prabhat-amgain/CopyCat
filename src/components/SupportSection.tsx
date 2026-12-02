@@ -160,7 +160,7 @@ export function SupportSection({ standalone = false }: SupportSectionProps) {
         <div
           className={`${standalone ? '' : 'mt-10 '}grid overflow-hidden rounded-lg border border-[#EAEAEA] bg-[#FFFFFF] lg:grid-cols-12 dark:border-[#262626] dark:bg-[#141414]`}
         >
-          {/* Left Panel — Region Toggle, Amount Selector & Payment Methods */}
+          {/* Left Panel: Region Toggle, Amount Selector & Payment Methods */}
           <div className="flex min-w-0 flex-col justify-between border-b border-[#EAEAEA] p-5 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0 dark:border-[#262626]">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -366,7 +366,7 @@ export function SupportSection({ standalone = false }: SupportSectionProps) {
             )}
           </div>
 
-          {/* Right Panel — What Support Funds */}
+          {/* Right Panel: What Support Funds */}
           <div className="flex min-w-0 flex-col justify-between bg-[#F7F7F8] p-5 sm:p-8 lg:col-span-5 dark:bg-[#111111]">
             <div>
               <h3 className="text-sm font-bold text-[#111111] dark:text-[#FAFAFA]">
@@ -464,7 +464,7 @@ export function SupportSection({ standalone = false }: SupportSectionProps) {
           ) : (
             <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
               {activeNepalProvider
-                ? `${modalProviderLabel} direct ID / QR details are being finalized for ${formattedAmount}. Request our active ${modalProviderLabel} QR or wallet number via email or form below—we reply right away.`
+                ? `${modalProviderLabel} direct ID / QR details are being finalized for ${formattedAmount}. Request our active ${modalProviderLabel} QR or wallet number via email or the form below, and we will reply right away.`
                 : `Direct card checkout is being finalized. You can request our current payment link, bank transfer, or QR details for your ${formattedAmount} contribution via our team form or email below.`}
             </p>
           )}

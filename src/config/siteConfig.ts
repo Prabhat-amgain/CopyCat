@@ -17,7 +17,7 @@ export const siteConfig: SiteConfig = {
     apkFileSize: '~4 MB target',
     apkSha256: '',
     apkDownloadUrl: '',
-    minAndroidVersion: 'Android 8.0 – 15+',
+    minAndroidVersion: 'Android 8.0-15+',
   },
   brand: {
     name: 'CopyCat',
@@ -38,7 +38,7 @@ export const siteConfig: SiteConfig = {
   hero: {
     headline: 'Copy any text on any Android screen in one tap.',
     subheadline:
-      'Tap the floating dot to copy captions, codes, and image text—100% offline in under 150ms.',
+      'Tap the floating dot to copy captions, codes, and image text, 100% offline in under 150ms.',
     primaryCtaPrefix: 'APK Coming Soon',
     secondaryCta: 'Try Live Demo',
     stats: [
@@ -141,10 +141,10 @@ export const siteConfig: SiteConfig = {
         tabLabel: 'Triggers',
         title: 'Edge-snapping dot or Quick Settings tile.',
         description:
-          'Keep a customizable translucent dot on your screen edge or trigger on demand from Quick Settings—even after clearing Recent Apps.',
+          'Keep a customizable translucent dot on your screen edge or trigger on demand from Quick Settings, even after clearing Recent Apps.',
         schematicTitle: 'Trigger Profile · Zero Idle Drain',
         schematicRows: [
-          { key: 'Dot Size', value: '32dp–64dp configurable' },
+          { key: 'Dot Size', value: '32dp-64dp configurable' },
           { key: 'Keep-Alive', value: 'Survives Recents Clear' },
           { key: 'Quick Tile', value: 'Android 8.0+ TileService' },
           { key: 'Idle Drain', value: '0.0% measured' },
@@ -246,7 +246,7 @@ export const siteConfig: SiteConfig = {
       {
         title: 'Zero Trackers & No Draw-Over-Apps Hack',
         detail:
-          'No analytics SDKs, crash reporters, or ads—and overlays use TYPE_ACCESSIBILITY_OVERLAY without needing SYSTEM_ALERT_WINDOW.',
+          'No analytics SDKs, crash reporters, or ads. Overlays use TYPE_ACCESSIBILITY_OVERLAY without needing SYSTEM_ALERT_WINDOW.',
       },
     ],
   },
@@ -257,7 +257,7 @@ export const siteConfig: SiteConfig = {
         id: 'free-core',
         name: 'Free Core',
         badge: 'Coming Soon',
-        tagline: 'Full offline screen copying—native extraction, ML Kit OCR, and smart partial editing.',
+        tagline: 'Full offline screen copying: native extraction, ML Kit OCR, and smart partial editing.',
         price: '$0',
         billingNote: 'Free forever · APK coming soon',
         highlighted: true,
@@ -336,7 +336,7 @@ export const siteConfig: SiteConfig = {
     fundingTitle: 'What your support unlocks',
     fundingPoints: [
       'Google Play Developer launch ($25) for zero-warning Play Store installs',
-      'Real Android 13–16 device & OEM compatibility testing',
+      'Real Android 13-16 device & OEM compatibility testing',
       '100% ad-free, zero-tracker Free Core updates',
       'On-device ML Kit OCR & upcoming multi-script Pro packs',
     ],
@@ -349,7 +349,7 @@ export const siteConfig: SiteConfig = {
         id: 'vs-circle-to-search',
         question: 'Why use CopyCat instead of Circle to Search or Google Lens?',
         answer:
-          'Circle to Search and Google Lens upload a screenshot of your screen to cloud servers, require an internet connection, and Circle to Search is restricted to select newer phones. CopyCat works on any Android 8.0+ device 100% offline with zero INTERNET permission—keeping your chats, OTPs, and documents strictly on your phone—while adding ordered 1, 2, 3 multi-block selection, 1-tap Smart Chips for OTPs/URLs/emails, and private local copy history.',
+          'Circle to Search and Google Lens upload a screenshot of your screen to cloud servers, require an internet connection, and Circle to Search is restricted to select newer phones. CopyCat works on any Android 8.0+ device 100% offline with zero INTERNET permission, keeping your chats, OTPs, and documents strictly on your phone. It also adds ordered 1, 2, 3 multi-block selection, 1-tap Smart Chips for OTPs/URLs/emails, and private local copy history.',
       },
       {
         id: 'restricted-settings',
@@ -386,7 +386,7 @@ export const siteConfig: SiteConfig = {
       'https://formsubmit.co/ajax/info.copycat.app@gmail.com',
     queryPanel: {
       heading: 'Questions, feedback, or Pro waitlist?',
-      description: 'Send a quick note—we reply by email.',
+      description: 'Send a quick note. We reply by email.',
       ctaLabel: 'Open Contact Form',
     },
     emailPanel: {
@@ -406,9 +406,9 @@ export const siteConfig: SiteConfig = {
         status: 'Upcoming',
         title: 'Free Core APK Launch',
         summary:
-          'First signed direct APK for Android 8.0–15+ with native text extraction and zero internet permissions.',
+          'First signed direct APK for Android 8.0-15+ with native text extraction and zero internet permissions.',
         changes: [
-          'Finalizing Android 13–15+ Restricted Settings sideload onboarding',
+          'Finalizing Android 13-15+ Restricted Settings sideload onboarding',
           'Publishing signed APK binary alongside verifiable SHA-256 checksum',
         ],
       },
@@ -457,7 +457,7 @@ export const siteConfig: SiteConfig = {
       'CopyCat is an offline-first Android utility that lets users copy locked captions, OTP codes, and text embedded inside photos or PDFs in a single tap. By reading the AccessibilityNodeInfo tree locally and omitting android.permission.INTERNET from its manifest, CopyCat extracts screen text in under 150ms without ads, trackers, or cloud uploads.',
     fastFacts: [
       { label: 'Category', value: 'Android Utility (Offline)' },
-      { label: 'Release Status', value: 'APK Coming Soon (Android 8.0–15+)' },
+      { label: 'Release Status', value: 'APK Coming Soon (Android 8.0-15+)' },
       { label: 'Pricing', value: 'Free Core ($0) · Upcoming Pro OCR Unlock' },
       { label: 'Network Access', value: '0 Internet Permissions' },
     ],
@@ -496,7 +496,7 @@ export const siteConfig: SiteConfig = {
           'Own CopyCat’s AccessibilityService extraction engine and WindowManager overlay across Android OEMs.',
         responsibilities: [
           'Keep AccessibilityNodeInfo parsing under 150ms',
-          'Maintain Android 8–15+ overlay and Quick Tile support',
+          'Maintain Android 8-15+ overlay and Quick Tile support',
           'Preserve zero-INTERNET manifest and clean APK builds',
         ],
         requirements: [
@@ -572,7 +572,7 @@ export const siteConfig: SiteConfig = {
           'Expand CopyCat’s RTL text ordering, CJK/Devanagari tokenization, and TalkBack ergonomics.',
         responsibilities: [
           'Improve non-Latin tokenization in the substring trimmer',
-          'Test TalkBack focus and haptics on Android 10–15',
+          'Test TalkBack focus and haptics on Android 10-15',
         ],
         requirements: [
           'Android RTL layout or TalkBack testing experience',
@@ -671,7 +671,7 @@ export const siteConfig: SiteConfig = {
         requirements: [
           'Hands-on track record building and shipping real software with modern AI coding assistants',
           'Solid foundations in Java, TypeScript/React, Git workflows, and automated testing',
-          'High ownership mindset—never ships unverified code and debugs real-device issues methodically',
+          'High ownership mindset: never ships unverified code and debugs real-device issues methodically',
         ],
       },
       {
@@ -786,11 +786,11 @@ export const siteConfig: SiteConfig = {
       summary: 'Upcoming milestones toward the first signed CopyCat Android APK.',
       sections: [
         {
-          heading: 'v1.0 Free Core — Coming Soon',
+          heading: 'v1.0 Free Core: Coming Soon',
           body: 'Signed direct APK featuring <150ms Native UI extraction, bundled on-device ML Kit Latin OCR, top/bottom dockable overlay toolbar, Partial Text Selection with Smart Chips, Recents keep-alive protection, and zero INTERNET permission.',
         },
         {
-          heading: 'v1.1 Pro Unlock — Planned',
+          heading: 'v1.1 Pro Unlock: Planned',
           body: 'Optional one-time offline upgrade adding multi-script offline OCR packs (Devanagari, CJK, Arabic), custom smart extractor rules, encrypted local backup/export, and per-app automation.',
         },
       ],
