@@ -48,7 +48,8 @@ export const siteConfig: SiteConfig = {
   },
   demo: {
     sectionTitle: 'Interactive Screen Simulator',
-    hintText: 'Click the floating blue dot to scan, then tap blocks to copy.',
+    hintText:
+      'Tap the floating dot to scan, tap or drag blocks to select, or hold any block for Partial Text Selection.',
     photoUrl: '/src/assets/images/demo_coffee_post_1795926238202.jpg',
     photoAlt: 'Minimalist ceramic pour-over coffee dripper beside an open notebook on an oak table',
     blocks: [

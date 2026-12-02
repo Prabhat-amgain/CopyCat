@@ -60,7 +60,7 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right Interactive Simulator Column (keeps authentic Android blue overlay) */}
+          {/* Right Interactive Simulator Column (authentic CopyCat v1.0 overlay) */}
           <div className="min-w-0 lg:col-span-5">
             <InteractivePhoneDemo externalTriggerCount={demoTriggerCount} />
           </div>
