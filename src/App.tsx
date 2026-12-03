@@ -18,16 +18,19 @@ import { PricingSection } from './components/PricingSection';
 import { PrivacyProof } from './components/PrivacyProof';
 import { SupportPage } from './components/SupportPage';
 import { UserGuidePage } from './components/UserGuidePage';
+import {
+  applyThemeMetadata,
+  persistExplicitThemePreference,
+  readExplicitDarkPreference,
+} from './lib/theme';
 import type { LegalDocument, SiteRoute } from './types/site';
 
-const THEME_STORAGE_KEY = 'copycat-theme';
-
-function getInitialTheme(): boolean {
-  if (typeof window === 'undefined') return false;
+function getSafeStorage(): Storage | null {
+  if (typeof window === 'undefined') return null;
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    return window.localStorage;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -40,7 +43,9 @@ function getRouteFromHash(): SiteRoute {
 }
 
 export default function App() {
-  const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    readExplicitDarkPreference(getSafeStorage())
+  );
   const [activeRoute, setActiveRoute] = useState<SiteRoute>(getRouteFromHash);
   const [demoTriggerCount, setDemoTriggerCount] = useState(0);
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocument['id'] | null>(null);
@@ -48,22 +53,16 @@ export default function App() {
   const [pressKitOpen, setPressKitOpen] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColorMeta) {
-      themeColorMeta.content = isDark ? '#0A0A0A' : '#FFFFFF';
-    }
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+    applyThemeMetadata(document, isDark);
   }, [isDark]);
+
+  const handleToggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      persistExplicitThemePreference(getSafeStorage(), next);
+      return next;
+    });
+  };
 
   // Sync canonical link and og:url with active deployment origin
   useEffect(() => {
@@ -173,7 +172,7 @@ export default function App() {
       <Navbar
         isDark={isDark}
         activeRoute={activeRoute}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
+        onToggleTheme={handleToggleTheme}
         onNavigate={handleNavigate}
         onPrimaryAction={() => setDownloadModalOpen(true)}
       />
