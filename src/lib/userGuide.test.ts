@@ -32,6 +32,9 @@ test('filterGuideSections matches setup, OEM keep-alive, OCR, themes, and troubl
   const smartChips = filterGuideSections(userGuideSections, 'Partial Text Selection');
   assert.equal(smartChips.some((s) => s.id === 'copying-text'), true);
 
+  const crop = filterGuideSections(userGuideSections, 'Crop');
+  assert.equal(crop.some((s) => s.id === 'copying-text'), true);
+
   const amoled = filterGuideSections(userGuideSections, 'AMOLED');
   assert.equal(amoled.some((s) => s.id === 'history-themes'), true);
 

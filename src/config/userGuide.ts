@@ -186,6 +186,10 @@ export const userGuideSections: GuideSection[] = [
             text: 'Selects every detected text block on screen in natural reading order (tap again to clear).',
           },
           {
+            label: 'Crop (below toolbar)',
+            text: 'Lets you draw a box, draw a circle/loop, or swipe across a single line on an image or screen to run offline OCR strictly inside your drawn area (cropped text is auto-selected for 1-tap Copy). Tap Crop again to cancel and return to normal block selection.',
+          },
+          {
             label: 'Native / OCR toggle',
             text: 'Switches instantly between fast Accessibility tree extraction and on-device image OCR on the same screen.',
           },
@@ -337,8 +341,11 @@ export const userGuideSections: GuideSection[] = [
         title: '4 Instrument-Grade Themes',
         intro: 'Tap the Contrast icon in CopyCat’s top-right toolbar to switch anytime:',
         bullets: [
+          {
+            label: 'Light (default)',
+            text: 'Crisp Editorial White canvas (default even when your phone’s system is in Dark Mode).',
+          },
           { label: 'System default', text: 'Follows your Android light/dark system theme.' },
-          { label: 'Light', text: 'Crisp Editorial White canvas.' },
           { label: 'Dark', text: 'True Neutral Obsidian (#0B0B0D) with zero blue tint.' },
           { label: 'AMOLED Black', text: 'Pure #000000 pitch-black canvas for OLED displays.' },
         ],
