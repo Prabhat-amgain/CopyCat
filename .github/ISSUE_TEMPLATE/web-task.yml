@@ -1,0 +1,23 @@
+name: Website Task
+description: Assign a feature, UI tweak, copy update, or launch task on CopyCat-Web
+title: "[Web]: "
+labels: ["web"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal & Scope
+      description: Describe the page, component, or config change (see src/config/siteConfig.ts and src/config/userGuide.ts).
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Acceptance Checklist
+      value: |
+        - [ ] Light mode remains the strict default on initial load
+        - [ ] Zero em/en dashes in UI copy
+        - [ ] `npm test`, `npx tsc --noEmit`, and `npm run build` pass cleanly
+        - [ ] PR opened with screenshot and `Closes #<issue>`
+    validations:
+      required: true
